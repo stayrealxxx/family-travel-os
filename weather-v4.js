@@ -1,11 +1,11 @@
 (()=>{
 'use strict';
-const VERSION='4.1.0';
+const VERSION='4.1.1';
 const CACHE_KEY='travel.weatherCache.v4';
 const UNIT_KEY='travel.weatherUnit';
 const LOCATIONS={
-  sj:{name:'San Jose',sub:{'zh-CN':'Bay Area','zh-TW':'Bay Area',en:'Bay Area'},lat:37.3382,lon:-121.8863,windows:[['2026-12-29','2026-12-31']]},
-  to:{name:'Thousand Oaks',sub:{'zh-CN':'Los Angeles 地区','zh-TW':'Los Angeles 地區',en:'Los Angeles area'},lat:34.1706,lon:-118.8376,windows:[['2026-12-24','2026-12-29'],['2026-12-31','2027-01-04']]}
+  sj:{name:'San Jose',sub:{'zh-CN':'Bay Area','zh-TW':'Bay Area',en:'Bay Area'},lat:37.3382,lon:-121.8863,windows:[['2026-12-28','2026-12-30']]},
+  to:{name:'Thousand Oaks',sub:{'zh-CN':'Los Angeles 地区','zh-TW':'Los Angeles 地區',en:'Los Angeles area'},lat:34.1706,lon:-118.8376,windows:[['2026-12-24','2026-12-28'],['2026-12-30','2027-01-04']]}
 };
 const L={
   'zh-CN':{title:'天气',sub:'实时当地天气 · 临近旅行后自动切换到行程日期预报',ready:'已进入 16 天预报窗口 · 按主行程日期显示',loading:'正在更新天气…',cached:'使用缓存天气',updated:'刚刚更新',feels:'体感',local:'当地时间',rain:'降水',wind:'风速',trip:'行程',forecast:'预报',wait:'等待',active:'行程预报已启用',future:'目前显示当地实时天气与未来几天。',future2:'的正式行程天气会在临近约两周时自动替换这里。',watch:'行程天气提醒',unavailable:'天气暂时无法载入；联网后会自动恢复。',next:'下一站',units:'温度单位',live:'实时',cache:'缓存',offline:'离线',conds:['晴朗','少云','多云','有雾','毛毛雨','有雨','有雪','雷雨','天气变化']},
