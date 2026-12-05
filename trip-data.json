@@ -299,24 +299,24 @@
       "type": "hotel",
       "label": "Thousand Oaks stay 1",
       "status": "STILL NEEDED",
-      "name": "Thousand Oaks / Westlake Village",
+      "name": "Residence Inn Los Angeles Westlake Village (planned)",
       "checkIn": "2026-12-24",
-      "checkOut": "2026-12-29",
-      "nights": 5,
+      "checkOut": "2026-12-28",
+      "nights": 4,
       "address": "待确认",
-      "detail": "PLANNED: Dec 24–29, 5 nights near friends."
+      "detail": "PLANNED: Dec 24–28, 4 nights. Residence Inn Los Angeles Westlake Village assumed from discussion; reservation not verified."
     },
     {
       "id": "hotel-san-jose",
       "type": "hotel",
       "label": "San Jose stay",
       "status": "STILL NEEDED",
-      "name": "San Jose hotel",
-      "checkIn": "2026-12-29",
-      "checkOut": "2026-12-31",
+      "name": "San Jose / Cupertino hotel",
+      "checkIn": "2026-12-28",
+      "checkOut": "2026-12-30",
       "nights": 2,
       "address": "待确认",
-      "detail": "PLANNED: Dec 29–31, 2 nights with one full San Jose day."
+      "detail": "PLANNED: Dec 28–30, 2 nights; Dec 29 full day. Aloft Cupertino is a candidate, not confirmed."
     },
     {
       "id": "hotel-thousand-oaks-2",
@@ -324,11 +324,11 @@
       "label": "Thousand Oaks stay 2",
       "status": "STILL NEEDED",
       "name": "Thousand Oaks / Westlake Village",
-      "checkIn": "2026-12-31",
+      "checkIn": "2026-12-30",
       "checkOut": "2027-01-04",
-      "nights": 4,
+      "nights": 5,
       "address": "待确认",
-      "detail": "PLANNED: Dec 31–Jan 4, 4 nights near friends."
+      "detail": "PLANNED: Dec 30–Jan 4, 5 nights near friends; hotel TBD."
     },
     {
       "id": "flight-return-1",
@@ -375,11 +375,11 @@
       "Turo 2021 Tesla Model X Long Range Plus (7 seats) BOOKED: Thousand Oaks pickup 12/24 10:00 PST; return 1/4 20:00 PST at Janss Mall Parking Garage. Final paid total not verified."
     ],
     "planned": [
-      "Thousand Oaks / Westlake Village near friends for 5 nights: Dec 24–29",
-      "Drive Thousand Oaks → San Jose on Dec 29",
-      "San Jose for 2 nights with one full day: Dec 29–31",
-      "Drive San Jose → Thousand Oaks on Dec 31",
-      "Stay near friends again through Monday Jan 4"
+      "Residence Inn Los Angeles Westlake Village (assumed property, not verified), Dec 24–28, 4 nights",
+      "Drive Thousand Oaks → San Jose on Dec 28",
+      "San Jose / Cupertino Dec 28–30, 2 nights; full day Dec 29",
+      "Drive San Jose → Thousand Oaks on Dec 30",
+      "Thousand Oaks / Westlake Village Dec 30–Jan 4, 5 nights; hotel TBD"
     ],
     "flex": [
       "Exact northbound road-trip departure time can move based on visits and hotel pricing",
@@ -403,9 +403,9 @@
         "en": "Home → LNS → ORD → LAX → Thousand Oaks"
       },
       "sub": {
-        "zh-CN": "从 Lancaster 出发，经 Chicago 转机抵达 LAX；取车后前往 Thousand Oaks / Westlake Village。",
-        "zh-TW": "從 Lancaster 出發，經 Chicago 轉機抵達 LAX；取車後前往 Thousand Oaks / Westlake Village。",
-        "en": "Depart from Lancaster, connect in Chicago, arrive at LAX, pick up the rental car, then drive to Thousand Oaks / Westlake Village."
+        "zh-CN": "从 Lancaster 出发，经 Chicago 抵达 LAX；计划由朋友接机后前往 Westlake Village。",
+        "zh-TW": "從 Lancaster 出發，經 Chicago 抵達 LAX；計劃由朋友接機後前往 Westlake Village。",
+        "en": "Fly from Lancaster via Chicago to LAX; friend plans airport pickup, then head to Westlake Village."
       },
       "events": [
         {
@@ -488,9 +488,9 @@
             "en": "LAX → Thousand Oaks / Westlake Village"
           },
           "detail": {
-            "zh-CN": "入住第一段酒店，连续住 5 晚（12/24–12/29）。",
-            "zh-TW": "入住第一段飯店，連續住 5 晚（12/24–12/29）。",
-            "en": "Check in for the first 5-night stay, Dec 24–29."
+            "zh-CN": "计划入住 Residence Inn（暂按 Westlake Village），12/24–12/28，共 4 晚。",
+            "zh-TW": "計劃入住 Residence Inn（暫按 Westlake Village），12/24–12/28，共 4 晚。",
+            "en": "Planned Residence Inn stay (Westlake Village assumed), Dec 24–28, 4 nights."
           },
           "iso": "2026-12-24T18:00:00-08:00",
           "place": "Thousand Oaks, CA"
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "date": "12/25–12/28",
+      "date": "12/25–12/27",
       "map": "Thousand Oaks",
       "title": {
         "zh-CN": "Thousand Oaks / Westlake Village",
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "date": "12/29",
+      "date": "12/28",
       "map": "San Jose",
       "title": {
         "zh-CN": "Thousand Oaks → San Jose",
@@ -562,7 +562,7 @@
             "zh-TW": "當天完成公路行程；實際出發時間可按探訪安排和交通調整。",
             "en": "Road-trip day; departure time can flex around visits and traffic."
           },
-          "iso": "2026-12-29T09:30:00-08:00",
+          "iso": "2026-12-28T09:30:00-08:00",
           "place": "San Jose, CA"
         },
         {
@@ -577,17 +577,17 @@
             "en": "Check in at San Jose hotel"
           },
           "detail": {
-            "zh-CN": "12/29–12/31，共 2 晚。",
-            "zh-TW": "12/29–12/31，共 2 晚。",
-            "en": "Two nights, Dec 29–31."
+            "zh-CN": "12/28–12/30，共 2 晚；Aloft Cupertino 为候选酒店。",
+            "zh-TW": "12/28–12/30，共 2 晚；Aloft Cupertino 為候選飯店。",
+            "en": "Two nights, Dec 28–30; Aloft Cupertino is a candidate."
           },
-          "iso": "2026-12-29T16:00:00-08:00",
+          "iso": "2026-12-28T16:00:00-08:00",
           "place": "San Jose, CA"
         }
       ]
     },
     {
-      "date": "12/30",
+      "date": "12/29",
       "map": "San Jose",
       "title": {
         "zh-CN": "San Jose",
@@ -616,13 +616,13 @@
             "zh-TW": "朋友探訪和家庭活動為主。",
             "en": "Friends and family activities."
           },
-          "iso": "2026-12-30T10:00:00-08:00",
+          "iso": "2026-12-29T10:00:00-08:00",
           "place": "San Jose, CA"
         }
       ]
     },
     {
-      "date": "12/31",
+      "date": "12/30",
       "map": "Thousand Oaks",
       "title": {
         "zh-CN": "San Jose → Thousand Oaks",
@@ -647,11 +647,11 @@
             "en": "San Jose → Thousand Oaks"
           },
           "detail": {
-            "zh-CN": "返回朋友附近；第二段住宿 12/31–1/4，共 4 晚。",
-            "zh-TW": "返回朋友附近；第二段住宿 12/31–1/4，共 4 晚。",
-            "en": "Return near friends for the second stay, Dec 31–Jan 4, 4 nights."
+            "zh-CN": "返回朋友附近；第二段住宿 12/30–1/4，共 5 晚。",
+            "zh-TW": "返回朋友附近；第二段住宿 12/30–1/4，共 5 晚。",
+            "en": "Return near friends for the second stay, Dec 30–Jan 4, 5 nights."
           },
-          "iso": "2026-12-31T09:30:00-08:00",
+          "iso": "2026-12-30T09:30:00-08:00",
           "place": "Thousand Oaks, CA"
         },
         {
@@ -666,17 +666,17 @@
             "en": "Check in near Thousand Oaks"
           },
           "detail": {
-            "zh-CN": "如果价格和便利性合适，优先与第一段住同一家酒店。",
-            "zh-TW": "如果價格和便利性合適，優先與第一段住同一家飯店。",
-            "en": "Prefer the same hotel as the first stay if price and convenience make sense."
+            "zh-CN": "酒店待定；价格及便利性合适可回到第一段酒店。",
+            "zh-TW": "飯店待定；價格及便利性合適可回到第一段飯店。",
+            "en": "Hotel TBD; consider returning to the first hotel if price and convenience make sense."
           },
-          "iso": "2026-12-31T16:00:00-08:00",
+          "iso": "2026-12-30T16:00:00-08:00",
           "place": "Thousand Oaks, CA"
         }
       ]
     },
     {
-      "date": "01/01–01/03",
+      "date": "12/31–01/03",
       "map": "Thousand Oaks",
       "title": {
         "zh-CN": "Thousand Oaks / Westlake Village",
@@ -705,7 +705,7 @@
             "zh-TW": "不額外換飯店。",
             "en": "No additional hotel change."
           },
-          "iso": "2027-01-01T10:00:00-08:00",
+          "iso": "2026-12-31T10:00:00-08:00",
           "place": "Thousand Oaks, CA"
         }
       ]
@@ -807,9 +807,9 @@
         "en": "Book Thousand Oaks stay · first segment"
       },
       "detail": {
-        "zh-CN": "12/24–12/29 · 5 晚；靠近朋友，优先停车、早餐、房间空间和家庭便利。",
-        "zh-TW": "12/24–12/29 · 5 晚；靠近朋友，優先停車、早餐、房間空間和家庭便利。",
-        "en": "Dec 24–29 · 5 nights; stay near friends and prioritize parking, breakfast, room space, and family convenience."
+        "zh-CN": "12/24–12/28 · 4 晚；暂按 Residence Inn Westlake Village，预订待核实。",
+        "zh-TW": "12/24–12/28 · 4 晚；暫按 Residence Inn Westlake Village，預訂待核實。",
+        "en": "Dec 24–28 · 4 nights; Residence Inn Westlake Village assumed; booking not verified."
       }
     },
     {
@@ -823,9 +823,9 @@
         "en": "Book San Jose stay"
       },
       "detail": {
-        "zh-CN": "12/29–12/31 · 2 晚；12/30 为完整一天。",
-        "zh-TW": "12/29–12/31 · 2 晚；12/30 為完整一天。",
-        "en": "Dec 29–31 · 2 nights, with Dec 30 as the full San Jose day."
+        "zh-CN": "12/28–12/30 · 2 晚；12/29 全天，Aloft Cupertino 为候选。",
+        "zh-TW": "12/28–12/30 · 2 晚；12/29 全天，Aloft Cupertino 為候選。",
+        "en": "Dec 28–30 · 2 nights; Dec 29 full day; Aloft Cupertino is a candidate."
       }
     },
     {
@@ -839,9 +839,9 @@
         "en": "Book Thousand Oaks stay · second segment"
       },
       "detail": {
-        "zh-CN": "12/31–1/4 · 4 晚；如果价格合理，优先与第一段同一家酒店。",
-        "zh-TW": "12/31–1/4 · 4 晚；如果價格合理，優先與第一段同一家飯店。",
-        "en": "Dec 31–Jan 4 · 4 nights; prefer the same hotel as the first segment if pricing is reasonable."
+        "zh-CN": "12/30–1/4 · 5 晚；返回 Thousand Oaks，酒店待定。",
+        "zh-TW": "12/30–1/4 · 5 晚；返回 Thousand Oaks，飯店待定。",
+        "en": "Dec 30–Jan 4 · 5 nights; return to Thousand Oaks; hotel TBD."
       }
     }
   ],
