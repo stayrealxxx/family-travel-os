@@ -224,7 +224,9 @@
     "lastResult": "3 changes · 0 review",
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
-    "lastWriteAt": "2026-12-10 12:50 EST"
+    "lastWriteAt": "2026-12-10 12:50 EST",
+    "lastManualReviewDate": "2026-12-10",
+    "lastManualReviewResult": "3 Marriott stays reconciled against confirmation emails; flight receipt checked; Turo booking retained from prior confirmation."
   },
   "bookings": [
     {
@@ -303,12 +305,37 @@
       "checkIn": "2026-12-24",
       "checkOut": "2026-12-28",
       "nights": 4,
-      "address": "[image: Address] 1710 Newbury Road Thousand Oaks, California 91320 USA",
-      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "address": "1710 Newbury Road, Thousand Oaks, CA 91320, USA",
+      "detail": "2 King Beds + Sofa Bed · $797.55 incl. taxes; parking $20/night (est. $80). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $796.17 on Dec 11, not verified paid.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "417ee7c26cfa38f0b36caae7e9968dc2d00667965b7ac4f0c6bcc3fd8c17df69",
         "syncedAt": "2026-12-10T17:50:48.413Z"
+      },
+      "rooms": 1,
+      "roomType": "2 King Beds, Sofa bed",
+      "roomTotal": 797.55,
+      "parkingPerNight": 20,
+      "estimatedPrepayment": 796.17,
+      "cancellationFeeQuoted": 796.17,
+      "provider": "Marriott",
+      "currency": "USD",
+      "checkInTime": "15:00",
+      "checkOutTime": "12:00",
+      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
+      "scheduledPaymentDate": "2026-12-11",
+      "paymentStatus": "UNVERIFIED",
+      "display": {
+        "name": {
+          "zh-CN": "Courtyard by Marriott Thousand Oaks Ventura County",
+          "zh-TW": "Courtyard by Marriott Thousand Oaks Ventura County",
+          "en": "Courtyard by Marriott Thousand Oaks Ventura County"
+        },
+        "detail": {
+          "zh-CN": "2 King Beds + Sofa Bed · 含税 $797.55；停车 $20/晚（预计 $80）。12/11 17:59 PST 前免费取消；邮件列示 12/11 预扣 $796.17，实际付款待核实。",
+          "zh-TW": "2 King Beds + Sofa Bed · 含稅 $797.55；停車 $20/晚（預計 $80）。12/11 17:59 PST 前免費取消；郵件列示 12/11 預扣 $796.17，實際付款待核實。",
+          "en": "2 King Beds + Sofa Bed · $797.55 incl. taxes; parking $20/night (est. $80). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $796.17 on Dec 11, not verified paid."
+        }
       }
     },
     {
@@ -320,13 +347,38 @@
       "checkIn": "2026-12-28",
       "checkOut": "2026-12-30",
       "nights": 2,
-      "address": "待确认",
-      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "address": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA",
+      "detail": "Two King rooms, $255.30 each incl. taxes; total $510.60, free parking. Free cancellation until Dec 11, 5:59 PM PST; email quotes $254.86 prepayment without explicitly stating whether charged per room. Payment unverified.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "b99fdb06a8711a08f5efc7c295bbc5d7dd2e123bac57d4816786a80b5260a679",
         "syncedAt": "2026-12-10T17:50:48.413Z"
-      }
+      },
+      "rooms": 2,
+      "roomType": "2 rooms, 1 King Bed each",
+      "roomTotal": 510.6,
+      "parkingPerNight": 0,
+      "cancellationFeeQuoted": 254.86,
+      "provider": "Marriott",
+      "currency": "USD",
+      "checkInTime": "15:00",
+      "checkOutTime": "12:00",
+      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
+      "scheduledPaymentDate": "2026-12-11",
+      "paymentStatus": "UNVERIFIED",
+      "display": {
+        "name": {
+          "zh-CN": "Aloft by Marriott Cupertino",
+          "zh-TW": "Aloft by Marriott Cupertino",
+          "en": "Aloft by Marriott Cupertino"
+        },
+        "detail": {
+          "zh-CN": "两间 King 客房，各 $255.30 含税；合计 $510.60，免费停车。12/11 17:59 PST 前免费取消；邮件列示预扣 $254.86（未明确是否逐间计收），实际付款待核实。",
+          "zh-TW": "兩間 King 客房，各 $255.30 含稅；合計 $510.60，免費停車。12/11 17:59 PST 前免費取消；郵件列示預扣 $254.86（未明確是否逐間計收），實際付款待核實。",
+          "en": "Two King rooms, $255.30 each incl. taxes; total $510.60, free parking. Free cancellation until Dec 11, 5:59 PM PST; email quotes $254.86 prepayment without explicitly stating whether charged per room. Payment unverified."
+        }
+      },
+      "prepaymentAmountQuoted": 254.86
     },
     {
       "id": "hotel-thousand-oaks-2",
@@ -337,12 +389,37 @@
       "checkIn": "2026-12-30",
       "checkOut": "2027-01-04",
       "nights": 5,
-      "address": "[image: Address] 1712 Newbury Road Thousand Oaks, California 91320 USA",
-      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "address": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
+      "detail": "Two-Bedroom Suite · King + Queen + Sofa Bed, full kitchen and living room. $1,094.75 incl. taxes; parking $20/night (est. $100). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $1,092.84 on Dec 11, not verified paid.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "74d21ec1ba538d963414d25985ae8d2d0118730c1b662b941b35256c35e978ef",
         "syncedAt": "2026-12-10T17:50:48.413Z"
+      },
+      "rooms": 1,
+      "roomType": "2 Bedroom Suite, 1 King Bed, 1 Queen Bed, Full Kitchen, Sofa bed, Living Room",
+      "roomTotal": 1094.75,
+      "parkingPerNight": 20,
+      "estimatedPrepayment": 1092.84,
+      "cancellationFeeQuoted": 1092.84,
+      "provider": "Marriott",
+      "currency": "USD",
+      "checkInTime": "15:00",
+      "checkOutTime": "12:00",
+      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
+      "scheduledPaymentDate": "2026-12-11",
+      "paymentStatus": "UNVERIFIED",
+      "display": {
+        "name": {
+          "zh-CN": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
+          "zh-TW": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
+          "en": "TownePlace Suites by Marriott Thousand Oaks Ventura County"
+        },
+        "detail": {
+          "zh-CN": "Two-Bedroom Suite · King + Queen + Sofa Bed，完整厨房及客厅。含税 $1,094.75；停车 $20/晚（预计 $100）。12/11 17:59 PST 前免费取消；邮件列示 12/11 预扣 $1,092.84，实际付款待核实。",
+          "zh-TW": "Two-Bedroom Suite · King + Queen + Sofa Bed，完整廚房及客廳。含稅 $1,094.75；停車 $20/晚（預計 $100）。12/11 17:59 PST 前免費取消；郵件列示 12/11 預扣 $1,092.84，實際付款待核實。",
+          "en": "Two-Bedroom Suite · King + Queen + Sofa Bed, full kitchen and living room. $1,094.75 incl. taxes; parking $20/night (est. $100). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $1,092.84 on Dec 11, not verified paid."
+        }
       }
     },
     {
@@ -387,14 +464,16 @@
       "12/24 United LNS → ORD → LAX, 09:47–15:27",
       "1/4 United LAX → ORD → LNS, 08:15–19:56",
       "United Economy round-trip airfare paid: $1,762.65",
-      "Turo 2021 Tesla Model X Long Range Plus (7 seats) BOOKED: Thousand Oaks pickup 12/24 10:00 PST; return 1/4 20:00 PST at Janss Mall Parking Garage. Final paid total not verified."
+      "Turo 2021 Tesla Model X Long Range Plus (7 seats) BOOKED: Thousand Oaks pickup 12/24 10:00 PST; return 1/4 20:00 PST at Janss Mall Parking Garage. Final paid total not verified.",
+      "Courtyard by Marriott Thousand Oaks Ventura County · 2026-12-24 to 2026-12-28 · 4 nights · 1 room(s) · BOOKED · $797.55 incl. taxes; payment not verified.",
+      "Aloft by Marriott Cupertino · 2026-12-28 to 2026-12-30 · 2 nights · 2 room(s) · BOOKED · $510.60 incl. taxes; payment not verified.",
+      "TownePlace Suites by Marriott Thousand Oaks Ventura County · 2026-12-30 to 2027-01-04 · 5 nights · 1 room(s) · BOOKED · $1094.75 incl. taxes; payment not verified."
     ],
     "planned": [
-      "Residence Inn Los Angeles Westlake Village (assumed property, not verified), Dec 24–28, 4 nights",
-      "Drive Thousand Oaks → San Jose on Dec 28",
-      "San Jose / Cupertino Dec 28–30, 2 nights; full day Dec 29",
-      "Drive San Jose → Thousand Oaks on Dec 30",
-      "Thousand Oaks / Westlake Village Dec 30–Jan 4, 5 nights; hotel TBD"
+      "Drive Thousand Oaks → Cupertino on Dec 28",
+      "Full Bay Area day on Dec 29",
+      "Drive Cupertino → Thousand Oaks on Dec 30",
+      "Stay in Thousand Oaks through Jan 4"
     ],
     "flex": [
       "Exact northbound road-trip departure time can move based on visits and hotel pricing",
@@ -406,7 +485,13 @@
     "airfareCurrency": "USD",
     "airfareStatus": "PAID",
     "rentalCar": "BOOKED",
-    "hotels": "STILL NEEDED"
+    "hotels": "BOOKED",
+    "hotelTotal": 2402.9,
+    "hotelParkingEstimated": 180,
+    "hotelTotalIncludingParking": 2582.9,
+    "knownTripCostExcludingRentalAndIncidentals": 4345.55,
+    "currency": "USD",
+    "hotelPaymentStatus": "UNVERIFIED"
   },
   "itinerary": [
     {
@@ -418,9 +503,9 @@
         "en": "Home → LNS → ORD → LAX → Thousand Oaks"
       },
       "sub": {
-        "zh-CN": "从 Lancaster 出发，经 Chicago 抵达 LAX；计划由朋友接机后前往 Westlake Village。",
-        "zh-TW": "從 Lancaster 出發，經 Chicago 抵達 LAX；計劃由朋友接機後前往 Westlake Village。",
-        "en": "Fly from Lancaster via Chicago to LAX; friend plans airport pickup, then head to Westlake Village."
+        "zh-CN": "经 ORD 抵达 LAX；朋友计划接机，入住 Courtyard Thousand Oaks。",
+        "zh-TW": "經 ORD 抵達 LAX；朋友計劃接機，入住 Courtyard Thousand Oaks。",
+        "en": "Connect via ORD to LAX; friend plans airport pickup, then check in at Courtyard Thousand Oaks."
       },
       "events": [
         {
@@ -498,17 +583,17 @@
             "en": "Evening"
           },
           "title": {
-            "zh-CN": "LAX → Thousand Oaks / Westlake Village",
-            "zh-TW": "LAX → Thousand Oaks / Westlake Village",
-            "en": "LAX → Thousand Oaks / Westlake Village"
+            "zh-CN": "LAX → Courtyard Thousand Oaks",
+            "zh-TW": "LAX → Courtyard Thousand Oaks",
+            "en": "LAX → Courtyard Thousand Oaks"
           },
           "detail": {
-            "zh-CN": "计划入住 Residence Inn（暂按 Westlake Village），12/24–12/28，共 4 晚。",
-            "zh-TW": "計劃入住 Residence Inn（暫按 Westlake Village），12/24–12/28，共 4 晚。",
-            "en": "Planned Residence Inn stay (Westlake Village assumed), Dec 24–28, 4 nights."
+            "zh-CN": "已订 12/24–12/28，4晚，2 King Beds + Sofa Bed。",
+            "zh-TW": "已訂 12/24–12/28，4晚，2 King Beds + Sofa Bed。",
+            "en": "Confirmed Dec 24–28, 4 nights, 2 King Beds + Sofa Bed."
           },
           "iso": "2026-12-24T18:00:00-08:00",
-          "place": "Thousand Oaks, CA"
+          "place": "1710 Newbury Road, Thousand Oaks, CA 91320, USA"
         }
       ]
     },
@@ -521,9 +606,9 @@
         "en": "Thousand Oaks / Westlake Village"
       },
       "sub": {
-        "zh-CN": "住在朋友附近，减少换酒店和搬运行李。",
-        "zh-TW": "住在朋友附近，減少換飯店和搬運行李。",
-        "en": "Stay near friends and avoid unnecessary hotel changes or luggage moves."
+        "zh-CN": "入住 Courtyard Thousand Oaks，朋友探访及家庭活动。",
+        "zh-TW": "入住 Courtyard Thousand Oaks，朋友探訪及家庭活動。",
+        "en": "Stay at Courtyard Thousand Oaks; friends and family activities."
       },
       "events": [
         {
@@ -578,7 +663,7 @@
             "en": "Road-trip day; departure time can flex around visits and traffic."
           },
           "iso": "2026-12-28T09:30:00-08:00",
-          "place": "San Jose, CA"
+          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA"
         },
         {
           "time": {
@@ -587,17 +672,17 @@
             "en": "Afternoon"
           },
           "title": {
-            "zh-CN": "San Jose 酒店入住",
-            "zh-TW": "San Jose 飯店入住",
-            "en": "Check in at San Jose hotel"
+            "zh-CN": "入住 Aloft Cupertino",
+            "zh-TW": "入住 Aloft Cupertino",
+            "en": "Check in at Aloft Cupertino"
           },
           "detail": {
-            "zh-CN": "12/28–12/30，共 2 晚；Aloft Cupertino 为候选酒店。",
-            "zh-TW": "12/28–12/30，共 2 晚；Aloft Cupertino 為候選飯店。",
-            "en": "Two nights, Dec 28–30; Aloft Cupertino is a candidate."
+            "zh-CN": "已订两间 King 客房，12/28–12/30，2晚；免费停车。",
+            "zh-TW": "已訂兩間 King 客房，12/28–12/30，2晚；免費停車。",
+            "en": "Two confirmed King rooms, Dec 28–30, 2 nights; free parking."
           },
           "iso": "2026-12-28T16:00:00-08:00",
-          "place": "San Jose, CA"
+          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA"
         }
       ]
     },
@@ -667,7 +752,7 @@
             "en": "Return near friends for the second stay, Dec 30–Jan 4, 5 nights."
           },
           "iso": "2026-12-30T09:30:00-08:00",
-          "place": "Thousand Oaks, CA"
+          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA"
         },
         {
           "time": {
@@ -676,17 +761,17 @@
             "en": "Afternoon"
           },
           "title": {
-            "zh-CN": "Thousand Oaks 酒店入住",
-            "zh-TW": "Thousand Oaks 飯店入住",
-            "en": "Check in near Thousand Oaks"
+            "zh-CN": "入住 TownePlace Suites Thousand Oaks",
+            "zh-TW": "入住 TownePlace Suites Thousand Oaks",
+            "en": "Check in at TownePlace Suites Thousand Oaks"
           },
           "detail": {
-            "zh-CN": "酒店待定；价格及便利性合适可回到第一段酒店。",
-            "zh-TW": "飯店待定；價格及便利性合適可回到第一段飯店。",
-            "en": "Hotel TBD; consider returning to the first hotel if price and convenience make sense."
+            "zh-CN": "已订两卧室套房，12/30–1/4，5晚；完整厨房及独立客厅。",
+            "zh-TW": "已訂兩臥室套房，12/30–1/4，5晚；完整廚房及獨立客廳。",
+            "en": "Confirmed two-bedroom suite, Dec 30–Jan 4, 5 nights; full kitchen and separate living room."
           },
           "iso": "2026-12-30T16:00:00-08:00",
-          "place": "Thousand Oaks, CA"
+          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA"
         }
       ]
     },
@@ -699,9 +784,9 @@
         "en": "Thousand Oaks / Westlake Village"
       },
       "sub": {
-        "zh-CN": "继续住在朋友附近，直到周一返程。",
-        "zh-TW": "繼續住在朋友附近，直到週一返程。",
-        "en": "Stay near friends through Monday departure."
+        "zh-CN": "入住 TownePlace Suites 两卧室套房，跨年及家庭活动。",
+        "zh-TW": "入住 TownePlace Suites 兩臥室套房，跨年及家庭活動。",
+        "en": "Stay in TownePlace Suites two-bedroom suite for New Year and family activities."
       },
       "events": [
         {
@@ -810,55 +895,6 @@
       ]
     }
   ],
-  "checklist": [
-    {
-      "id": "hotel-thousand-oaks-1",
-      "bookingId": "hotel-thousand-oaks-1",
-      "icon": "🏨",
-      "status": "STILL NEEDED",
-      "title": {
-        "zh-CN": "预订 Thousand Oaks 住宿 · 第一段",
-        "zh-TW": "預訂 Thousand Oaks 住宿 · 第一段",
-        "en": "Book Thousand Oaks stay · first segment"
-      },
-      "detail": {
-        "zh-CN": "12/24–12/28 · 4 晚；暂按 Residence Inn Westlake Village，预订待核实。",
-        "zh-TW": "12/24–12/28 · 4 晚；暫按 Residence Inn Westlake Village，預訂待核實。",
-        "en": "Dec 24–28 · 4 nights; Residence Inn Westlake Village assumed; booking not verified."
-      }
-    },
-    {
-      "id": "hotel-san-jose",
-      "bookingId": "hotel-san-jose",
-      "icon": "🏨",
-      "status": "STILL NEEDED",
-      "title": {
-        "zh-CN": "预订 San Jose 住宿",
-        "zh-TW": "預訂 San Jose 住宿",
-        "en": "Book San Jose stay"
-      },
-      "detail": {
-        "zh-CN": "12/28–12/30 · 2 晚；12/29 全天，Aloft Cupertino 为候选。",
-        "zh-TW": "12/28–12/30 · 2 晚；12/29 全天，Aloft Cupertino 為候選。",
-        "en": "Dec 28–30 · 2 nights; Dec 29 full day; Aloft Cupertino is a candidate."
-      }
-    },
-    {
-      "id": "hotel-thousand-oaks-2",
-      "bookingId": "hotel-thousand-oaks-2",
-      "icon": "🏨",
-      "status": "STILL NEEDED",
-      "title": {
-        "zh-CN": "预订 Thousand Oaks 住宿 · 第二段",
-        "zh-TW": "預訂 Thousand Oaks 住宿 · 第二段",
-        "en": "Book Thousand Oaks stay · second segment"
-      },
-      "detail": {
-        "zh-CN": "12/30–1/4 · 5 晚；返回 Thousand Oaks，酒店待定。",
-        "zh-TW": "12/30–1/4 · 5 晚；返回 Thousand Oaks，飯店待定。",
-        "en": "Dec 30–Jan 4 · 5 nights; return to Thousand Oaks; hotel TBD."
-      }
-    }
-  ],
+  "checklist": [],
   "airportOptions": []
 }
