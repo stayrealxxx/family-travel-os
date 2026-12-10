@@ -218,13 +218,13 @@
   },
   "sync": {
     "source": "Gmail → Google Apps Script → GitHub",
-    "lastChecked": "2026-12-08 16:05 EST",
+    "lastChecked": "2026-12-10 12:50 EST",
     "mode": "auto",
     "privacy": "public-safe-fields-only",
-    "lastResult": "0 changes · 1 review",
+    "lastResult": "3 changes · 0 review",
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
-    "lastWriteAt": "2026-12-08 16:05 EST"
+    "lastWriteAt": "2026-12-10 12:50 EST"
   },
   "bookings": [
     {
@@ -298,37 +298,52 @@
       "id": "hotel-thousand-oaks-1",
       "type": "hotel",
       "label": "Thousand Oaks stay 1",
-      "status": "STILL NEEDED",
-      "name": "Residence Inn Los Angeles Westlake Village (planned)",
+      "status": "BOOKED",
+      "name": "Courtyard by Marriott Thousand Oaks Ventura County",
       "checkIn": "2026-12-24",
       "checkOut": "2026-12-28",
       "nights": 4,
-      "address": "待确认",
-      "detail": "PLANNED: Dec 24–28, 4 nights. Residence Inn Los Angeles Westlake Village assumed from discussion; reservation not verified."
+      "address": "[image: Address] 1710 Newbury Road Thousand Oaks, California 91320 USA",
+      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "source": {
+        "provider": "Marriott Bonvoy",
+        "key": "417ee7c26cfa38f0b36caae7e9968dc2d00667965b7ac4f0c6bcc3fd8c17df69",
+        "syncedAt": "2026-12-10T17:50:48.413Z"
+      }
     },
     {
       "id": "hotel-san-jose",
       "type": "hotel",
       "label": "San Jose stay",
-      "status": "STILL NEEDED",
-      "name": "San Jose / Cupertino hotel",
+      "status": "BOOKED",
+      "name": "Aloft by Marriott Cupertino",
       "checkIn": "2026-12-28",
       "checkOut": "2026-12-30",
       "nights": 2,
       "address": "待确认",
-      "detail": "PLANNED: Dec 28–30, 2 nights; Dec 29 full day. Aloft Cupertino is a candidate, not confirmed."
+      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "source": {
+        "provider": "Marriott Bonvoy",
+        "key": "b99fdb06a8711a08f5efc7c295bbc5d7dd2e123bac57d4816786a80b5260a679",
+        "syncedAt": "2026-12-10T17:50:48.413Z"
+      }
     },
     {
       "id": "hotel-thousand-oaks-2",
       "type": "hotel",
       "label": "Thousand Oaks stay 2",
-      "status": "STILL NEEDED",
-      "name": "Thousand Oaks / Westlake Village",
+      "status": "BOOKED",
+      "name": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
       "checkIn": "2026-12-30",
       "checkOut": "2027-01-04",
       "nights": 5,
-      "address": "待确认",
-      "detail": "PLANNED: Dec 30–Jan 4, 5 nights near friends; hotel TBD."
+      "address": "[image: Address] 1712 Newbury Road Thousand Oaks, California 91320 USA",
+      "detail": "Marriott Bonvoy · Gmail auto-sync",
+      "source": {
+        "provider": "Marriott Bonvoy",
+        "key": "74d21ec1ba538d963414d25985ae8d2d0118730c1b662b941b35256c35e978ef",
+        "syncedAt": "2026-12-10T17:50:48.413Z"
+      }
     },
     {
       "id": "flight-return-1",
