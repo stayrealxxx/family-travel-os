@@ -1,61 +1,358 @@
-(()=>{
+(() => {
 'use strict';
-const VERSION='5.4.8';
-const DATA_URL='./trip-data.json';
-const LANG_KEY='travel.language',THEME_KEY='travel.theme';
-const SUPPORTED=['zh-CN','zh-TW','en'];
+const VERSION='5.5.0';
+const {read,labels}=window.TravelPlan;
 const $=id=>document.getElementById(id);
+const $$=selector=>[...document.querySelectorAll(selector)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||'');
-const CJK=/[\u3400-\u9fff]/;
-const DEFAULT_PLAN=window.TravelPlan?.defaultPlan||{tripDisplay:{},routeNodes:[],itinerary:[],airportOptions:[],checklist:[]};
-const BOOKING_COPY=window.TravelPlan?.bookingCopy||{};
-const CHECKLIST_BOOKING={};
-const UI={
-'zh-CN':{lang:'简',online:'在线',offline:'离线',primary:'',countdown:'主行程倒计时',journey:'距离出发',tripProgress:'旅程进度',days:'天',tripUnit:'% 行程',done:'完成',until:'距离预计出发时间',begins:'行程开始 · LNS → LAX',complete:'旅程已完成',prep:'旅行准备中',traveling:'旅途中',daysToGo:n=>`${n} 天后出发`,next:'下一项',then:'之后',later:'稍后',bookings:'预订',bookingsHint:'预订与关键交通',booked:'已预订 / 已支付',needed:'仍需预订',total:'总项目',auto:'自动同步',manual:'手动同步',syncWrite:'上次同步写入',scanNote:'Gmail 每 15 分钟自动扫描',refresh:'刷新',refreshing:'刷新中…',retry:'重试',noBooking:'暂无预订数据',depart:'出发',arrive:'抵达',duration:'飞行时长',aircraft:'机型',operatedBy:'承运',nextConnection:'下一段转机',checkin:'入住',checkout:'退房',pickup:'取车',dropoff:'还车',start:'开始',end:'结束',nights:'晚',directions:'导航',tbd:'待确认',connection:'转机待定',plan:'行程',planHint:'点击日期展开',upNext:'接下来',upNextHint:'横向滑动查看',journeyMap:'行程路线',journeyHint:'航班、住宿与自驾路线',airportFlex:'两处机场保持弹性',airportFlexHint:'按一家四口真实总成本与门到门时间决定',checklist:'待办清单',checklistHint:'出发前还需要完成',footer:'Family Travel OS · Offline-ready PWA',privacy:'公开页面不显示敏感确认信息',status:{'STILL NEEDED':'仍需预订','BOOKED':'已预订','PAID':'已支付','CONSIDERING':'考虑中'},autoSyncDetail:'Gmail 自动同步'},
-'zh-TW':{lang:'繁',online:'在線',offline:'離線',primary:'',countdown:'主行程倒數',journey:'距離出發',tripProgress:'旅程進度',days:'天',tripUnit:'% 行程',done:'完成',until:'距離預計出發時間',begins:'行程開始 · LNS → LAX',complete:'旅程已完成',prep:'旅行準備中',traveling:'旅途中',daysToGo:n=>`${n} 天後出發`,next:'下一項',then:'之後',later:'稍後',bookings:'預訂',bookingsHint:'預訂與關鍵交通',booked:'已預訂 / 已支付',needed:'仍需預訂',total:'總項目',auto:'自動同步',manual:'手動同步',syncWrite:'上次同步寫入',scanNote:'Gmail 每 15 分鐘自動掃描',refresh:'重新整理',refreshing:'重新整理中…',retry:'重試',noBooking:'暫無預訂資料',depart:'出發',arrive:'抵達',duration:'飛行時長',aircraft:'機型',operatedBy:'承運',nextConnection:'下一段轉機',checkin:'入住',checkout:'退房',pickup:'取車',dropoff:'還車',start:'開始',end:'結束',nights:'晚',directions:'導航',tbd:'待確認',connection:'轉機待定',plan:'行程',planHint:'點擊日期展開',upNext:'接下來',upNextHint:'橫向滑動查看',journeyMap:'行程路線',journeyHint:'航班、住宿與自駕路線',airportFlex:'兩處機場保持彈性',airportFlexHint:'按一家四口真實總成本與門到門時間決定',checklist:'待辦清單',checklistHint:'出發前還需要完成',footer:'Family Travel OS · Offline-ready PWA',privacy:'公開頁面不顯示敏感確認資訊',status:{'STILL NEEDED':'仍需預訂','BOOKED':'已預訂','PAID':'已支付','CONSIDERING':'考慮中'},autoSyncDetail:'Gmail 自動同步'},
-en:{lang:'EN',online:'ONLINE',offline:'OFFLINE',primary:'',countdown:'PRIMARY TRIP COUNTDOWN',journey:'JOURNEY TO DEPARTURE',tripProgress:'TRIP PROGRESS',days:'DAYS',tripUnit:'% TRIP',done:'DONE',until:'Until estimated departure',begins:'Trip begins · LNS → LAX',complete:'Trip complete',prep:'Trip preparation',traveling:'On the trip',daysToGo:n=>`${n} days to go`,next:'NEXT',then:'THEN',later:'LATER',bookings:'Bookings',bookingsHint:'Reservations and key transportation',booked:'Booked / Paid',needed:'Still Needed',total:'Total Items',auto:'AUTO SYNC',manual:'MANUAL SYNC',syncWrite:'Last sync write',scanNote:'Gmail scans automatically every 15 minutes',refresh:'Refresh',refreshing:'Refreshing…',retry:'Retry',noBooking:'No booking data yet',depart:'DEPART',arrive:'ARRIVE',duration:'DURATION',aircraft:'AIRCRAFT',operatedBy:'OPERATED BY',nextConnection:'NEXT CONNECTION',checkin:'CHECK-IN',checkout:'CHECK-OUT',pickup:'PICKUP',dropoff:'DROP-OFF',start:'START',end:'END',nights:'nights',directions:'Directions',tbd:'TBD',connection:'CONNECTION TBD',plan:'Itinerary',planHint:'Tap a date to expand',upNext:'Up next',upNextHint:'Swipe horizontally',journeyMap:'Trip route',journeyHint:'Flights, stays and road-trip route',airportFlex:'Keep two airport choices flexible',airportFlexHint:'Choose by true family cost and door-to-door time',checklist:'Checklist',checklistHint:'Still needed before departure',footer:'Family Travel OS · Offline-ready PWA',privacy:'Public page excludes sensitive confirmation data',status:{'STILL NEEDED':'STILL NEEDED','BOOKED':'BOOKED','PAID':'PAID','CONSIDERING':'CONSIDERING'},autoSyncDetail:'Gmail auto-sync'}
+const set=(id,v)=>{const el=$(id);if(el&&el.textContent!==String(v))el.textContent=v};
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const saved=get('travel.language');
+const state={data:null,lang:Object.hasOwn(labels,saved)?saved:'zh-CN',theme:document.documentElement.dataset.theme||'light',
+  filter:'all',next:null,loading:false,checked:new Set(),persistent:true,errors:[]};
+const t=()=>labels[state.lang];
+const loc=o=>typeof o==='object'&&o?o[state.lang]??o.en??o['zh-CN']??'':o??'';
+const pad=n=>String(n).padStart(2,'0');
+const date=s=>s?.match(/^\d{4}-\d\d-\d\d/) ? s.slice(5,10).replace('-','/') : s||'';
+const stamp=event=>['-05:00','-06:00','-08:00'].includes(event.iso.slice(-6))?({'-05:00':'ET','-06:00':'CT','-08:00':'PT'})[event.iso.slice(-6)]:'';
+const zone=airport=>({LNS:'ET',ORD:'CT',LAX:'PT'})[airport]||'';
+const count=(n,unit)=>n+' '+unit;
+const mins=text=>state.lang==='en'?text:String(text).replace(/(\d+)h\s*0?(\d+)m/,(_,h,m)=>h+(state.lang==='zh-TW'?' 小時 ':' 小时 ')+m+' 分');
+const icons={
+  plane:'M21 10.5c2 0 2 3 0 3h-7l-5 8H6l3-8H4L2 17H1l1-5-1-5h1l2 3.5h5l-3-8h3l5 8Z',
+  home:'m3 10 9-8 9 8M5 9v12h5v-7h4v7h5V9',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
+  calendar:'M5 5h14q2 0 2 2v13H3V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2',
+  ticket:'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v2m0 4v2m0 4v2',
+  map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  check:'M20 11v8q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h10M8 11l4 4L22 4',
+  done:'m5 12 5 5L20 6',
+  hotel:'M2 19V5m0 10h20v4M2 13h20v-2q0-3-3-3h-8v5M8 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  car:'m3 11 2-6h14l2 6m-18 0h18v7H3ZM5 18v2m14-2v2M6 14h2m8 0h2',
+  dark:'M21 14a9 9 0 0 1-11-11A9.5 9.5 0 1 0 21 14Z',
+  light:'M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+  down:'m6 9 6 6 6-6',refresh:'M20 10A8 8 0 1 0 19 17m1-12v5h-5',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
 };
-const state={data:null,lang:SUPPORTED.includes(localStorage.getItem(LANG_KEY))?localStorage.getItem(LANG_KEY):'zh-CN',theme:'light',loading:false,lastNextIso:null,errors:[]};
-const t=()=>UI[state.lang]||UI['zh-CN'];
-const loc=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[state.lang]??v['zh-CN']??v.en??''):v??'';
-const isTbd=v=>!v||['待确认','待確認','TBD','待定'].includes(String(v).trim());
-const val=v=>isTbd(v)?t().tbd:String(v);
-const statusClass=s=>s==='BOOKED'||s==='PAID'?'ok':s==='CONSIDERING'?'warn':'need';
-const bookingIcon=type=>({flight:'✈️',hotel:'🏨',stay:'🏠',car:'🚗',parking:'🅿️',activity:'🎟️',restaurant:'🍽️'})[type]||'📌';
-function setText(id,v){const el=$(id);if(el)el.textContent=v??''}
-function setHtmlLang(){document.documentElement.lang=state.lang==='en'?'en':state.lang}
-function initTheme(){state.theme=localStorage.getItem(THEME_KEY)||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=state.theme;updateThemeButton()}
-function updateThemeButton(){const b=$('themeButton');if(b){b.textContent=state.theme==='dark'?'☀️':'🌙';b.setAttribute('aria-label',state.theme==='dark'?'Light mode':'Dark mode')}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=state.theme==='dark'?'#08131f':'#edf5f7'}
-function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';localStorage.setItem(THEME_KEY,state.theme);document.documentElement.dataset.theme=state.theme;updateThemeButton()}
-function initLanguage(){setHtmlLang();$('languageButton').onclick=e=>{e.stopPropagation();$('languageMenu')?.classList.toggle('open')};document.querySelectorAll('[data-language]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.language));document.addEventListener('click',e=>{if(!e.target.closest('.actions'))$('languageMenu')?.classList.remove('open')})}
-function setLanguage(next){if(!SUPPORTED.includes(next)||next===state.lang)return;state.lang=next;localStorage.setItem(LANG_KEY,next);setHtmlLang();$('languageMenu')?.classList.remove('open');renderAll();window.dispatchEvent(new CustomEvent('travel:language',{detail:{lang:next}}));requestAnimationFrame(()=>runDiagnostics(false))}
-function updateLanguageControl(){setText('languageButton',t().lang);document.querySelectorAll('[data-language]').forEach(b=>b.classList.toggle('active',b.dataset.language===state.lang))}
-function initNetwork(){const update=()=>{setText('networkBadge',navigator.onLine?t().online:t().offline);if($('networkPill'))$('networkPill').style.color=navigator.onLine?'var(--green)':'var(--red)'};addEventListener('online',()=>{update();refreshData(false)});addEventListener('offline',update);addEventListener('travel:language',update);update()}
-function flattenEvents(){return(state.data?.itinerary||[]).flatMap(day=>(day.events||[]).map(e=>({...e,dayDate:day.date,dayTitle:loc(day.title)}))).filter(e=>e.iso).sort((a,b)=>new Date(a.iso)-new Date(b.iso))}
-function nextEvent(now=Date.now()){return flattenEvents().find(e=>new Date(e.iso).getTime()>now)||null}
-function updateShell(){const d=state.data?.trip?.display||{};setText('brandTitle',loc(d.title)||'West Coast Christmas');setText('brandSub',loc(d.subtitle));setText('heroEyebrow',t().countdown);setText('heroTitle',loc(d.heroTitle)||loc(d.title));setText('heroSub',loc(d.heroSubtitle));setText('heroStatus',t().primary);if($('heroStatus'))$('heroStatus').hidden=!t().primary;setText('bookingsTitle',t().bookings);setText('bookingsHint',t().bookingsHint);setText('upNextTitle',t().upNext);setText('upNextHint',t().upNextHint);setText('planTitle',t().plan);setText('planHint',t().planHint);setText('journeyTitle',t().journeyMap);setText('journeyHint',t().journeyHint);setText('checklistTitle',t().checklist);setText('checklistHint',t().checklistHint);setText('navToday',state.lang==='en'?'Today':'今天');setText('navBookings',t().bookings);setText('navPlan',t().plan);setText('navChecklist',t().checklist);setText('footerMain',t().footer);setText('footerPrivacy',t().privacy);updateLanguageControl()}
-function pad(n){return String(n).padStart(2,'0')}
-function updateCountdown(){if(!state.data)return;const now=Date.now(),start=new Date(state.data.trip.start).getTime(),end=new Date(state.data.trip.end).getTime(),n=nextEvent(now),circ=2*Math.PI*54;let pct=0;if(now<start){const ms=start-now,total=Math.floor(ms/1000),d=Math.floor(total/86400),rem=total%86400,h=Math.floor(rem/3600),m=Math.floor(rem%3600/60),s=rem%60;setText('journeyValue',d);setText('journeyUnit',t().days);setText('journeyKicker',t().journey);setText('journeyHms',`${pad(h)} : ${pad(m)} : ${pad(s)}`);setText('journeyDescription',t().until);pct=Math.max(0,Math.min(100,(1-Math.min(ms,120*86400000)/(120*86400000))*100));setText('nextTitle',t().begins);setText('nextMeta',t().until);setText('nextPlace','LNS');setText('progressLabel',t().prep);setText('progressMeta',t().daysToGo(Math.ceil(ms/86400000)))}else if(now<=end){pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100));const rem=end-now,total=Math.floor(rem/1000),d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60);setText('journeyValue',Math.round(pct));setText('journeyUnit',t().tripUnit);setText('journeyKicker',t().tripProgress);setText('journeyHms',`${d}D ${pad(h)}H ${pad(m)}M`);setText('journeyDescription',loc(state.data.trip.display?.heroSubtitle));if(n){setText('nextTitle',loc(n.title));setText('nextMeta',`${n.dayDate} · ${loc(n.time)}`);setText('nextPlace',n.place||n.dayTitle)}else{setText('nextTitle',t().complete);setText('nextMeta',state.data.trip.title);setText('nextPlace','HOME')}setText('progressLabel',t().traveling);setText('progressMeta',`${Math.round(pct)}%`)}else{pct=100;setText('journeyValue','✓');setText('journeyUnit',t().done);setText('journeyKicker',state.data.trip.title);setText('journeyHms',t().complete.toUpperCase());setText('journeyDescription',t().complete);setText('nextTitle',t().complete);setText('nextMeta',state.data.trip.title);setText('nextPlace','HOME');setText('progressLabel',t().complete);setText('progressMeta','100%')}if($('journeyProgress'))$('journeyProgress').style.strokeDashoffset=String(circ*(1-pct/100));if($('progressFill'))$('progressFill').style.width=pct+'%'}
-function bookingDisplay(x,key){if(x.source&&key==='detail'&&!(x.display?.detail&&['BOOKED','PAID'].includes(x.status)))return `${x.source.provider||'Travel'} · ${t().autoSyncDetail}`;if(x.source&&key==='name'&&x.name&&!isTbd(x.name))return x.name;const own=x.display||{},plan=BOOKING_COPY[x.label]||{},candidate=own[key]??plan[key];return loc(candidate)||x[key]||''}
-function renderOps(){const host=$('tripOpsDashboard');if(!host)return;const items=state.data?.bookings||[],done=items.filter(x=>['BOOKED','PAID'].includes(x.status)).length,needed=items.filter(x=>x.status==='STILL NEEDED').length,mode=String(state.data?.sync?.mode||'manual').toLowerCase();host.innerHTML=`<div class="trip-ops"><div class="trip-op"><div class="trip-op-label">${esc(t().booked)}</div><div class="trip-op-value good">${done}</div></div><div class="trip-op"><div class="trip-op-label">${esc(t().needed)}</div><div class="trip-op-value ${needed?'attn':''}">${needed}</div></div><div class="trip-op"><div class="trip-op-label">${esc(t().total)}</div><div class="trip-op-value">${items.length}</div></div></div><div class="sync-panel"><div><div class="sync-title"><span class="sync-dot"></span>${esc(mode==='auto'?t().auto:t().manual)}</div><div class="sync-sub">${esc(state.data?.sync?.source||'GitHub')} · ${esc(t().syncWrite)} ${esc(state.data?.sync?.lastWriteAt||state.data?.sync?.lastChecked||'—')}<br>${esc(t().scanNote)}</div></div><button class="refresh-btn" id="refreshDataButton" type="button">↻ ${esc(t().refresh)}</button></div>`;$('refreshDataButton').onclick=()=>refreshData(true)}
-function renderBookings(){const grid=$('bookingGrid');if(!grid)return;const items=state.data?.bookings||[];renderOps();if(!items.length){grid.innerHTML=`<div class="card loading">${esc(t().noBooking)}</div>`;return}grid.innerHTML=items.map(x=>{const icon=bookingIcon(x.type),status=t().status[x.status]||x.status,label=bookingDisplay(x,'label'),name=bookingDisplay(x,'name'),detail=bookingDisplay(x,'detail'),cls=statusClass(x.status);if(x.type==='flight')return `<article class="card booking flight-card"><div class="booking-top"><span class="booking-icon">${icon}</span><span class="pill ${cls}">${esc(status)}</span></div><div class="flight-head"><div><div class="booking-name">${esc(label)}</div><div class="flight-no">${esc(val(x.flightNumber))}</div></div><div class="flight-date">${esc(x.date)}</div></div><div class="flight-route"><div><div class="airport">${esc(x.from)}</div><div class="flight-time">${esc(val(x.depart))}</div></div><div class="flight-arrow">✈️</div><div style="text-align:right"><div class="airport">${esc(x.to)}</div><div class="flight-time">${esc(val(x.arrive))}</div></div></div><div class="flight-meta"><div><small>${esc(t().duration)}</small><b>${esc(x.duration||'—')}</b></div><div><small>${esc(t().aircraft)}</small><b>${esc(x.aircraft||'—')}</b></div></div>${x.operator?`<div class="flight-operator"><small>${esc(t().operatedBy)}</small><b>${esc(x.operator)}</b></div>`:''}${x.connectionAfter?`<div class="connection-callout"><small>${esc(t().nextConnection)}</small><b>${esc(x.connectionAfter)}</b></div>`:''}<div class="booking-sub flight-detail">${esc(detail)}</div></article>`;if(x.type==='hotel'||x.type==='stay'){const address=!isTbd(x.address)?x.address:'';return `<article class="card booking"><div class="booking-top"><span class="booking-icon">${icon}</span><span class="pill ${cls}">${esc(status)}</span></div><div class="booking-name">${esc(label)}</div><div class="booking-main">${esc(name||x.name)}</div><div class="hotel-dates"><div><small>${esc(t().checkin)}</small><b>${esc(x.checkIn)}</b></div><div class="nights">${esc(x.nights)} ${esc(t().nights)}</div><div style="text-align:right"><small>${esc(t().checkout)}</small><b>${esc(x.checkOut)}</b></div></div><div class="booking-sub">${esc(detail)}</div>${address?`<a class="mini-btn" target="_blank" rel="noreferrer" href="${mapUrl(address)}">📍 ${esc(t().directions)}</a>`:''}</article>`}if(x.type==='car'){const addr=x.pickupAddress||x.address||'';const pickupWhen=[x.pickupDate,x.pickupTime].filter(Boolean).join(' ');const returnWhen=[x.dropoffDate,x.dropoffTime].filter(Boolean).join(' ');const dateRange=[pickupWhen,returnWhen].filter(Boolean).join(' → ');const timezone=x.timeZone?' · '+x.timeZone:'';return `<article class="card booking"><div class="booking-top"><span class="booking-icon">${icon}</span><span class="pill ${cls}">${esc(status)}</span></div><div class="booking-name">${esc(label)}</div><div class="booking-main">${esc(name||x.name||'Rental car')}</div><div class="car-route"><div><small>${esc(t().pickup)}</small><b>${esc(val(x.pickup))}</b></div><div>→</div><div style="text-align:right"><small>${esc(t().dropoff)}</small><b>${esc(val(x.dropoff))}</b></div></div><div class="booking-sub"><strong>${esc(dateRange+timezone)}</strong></div>${addr?`<div class="booking-sub">📍 ${esc(addr)}</div><a class="mini-btn" target="_blank" rel="noreferrer" href="${mapUrl(addr)}">📍 ${esc(t().directions)}</a>`:''}${x.listingUrl?` <a class="mini-btn" target="_blank" rel="noreferrer" href="${esc(x.listingUrl)}">Turo listing ↗</a>`:''}<div class="booking-sub">${esc(detail)}</div></article>`}if(x.type==='parking')return `<article class="card booking"><div class="booking-top"><span class="booking-icon">${icon}</span><span class="pill ${cls}">${esc(status)}</span></div><div class="booking-name">${esc(label)}</div><div class="booking-main">${esc(name||x.name)}</div><div class="parking-range"><div><small>${esc(t().start)}</small><b>${esc(x.startDate)}</b></div><div>→</div><div style="text-align:right"><small>${esc(t().end)}</small><b>${esc(x.endDate)}</b></div></div><div class="booking-sub">${esc(detail)}</div></article>`;return `<article class="card booking"><div class="booking-top"><span class="booking-icon">${icon}</span><span class="pill ${cls}">${esc(status)}</span></div><div class="booking-name">${esc(label)}</div><div class="booking-main">${esc(name||t().tbd)}</div><div class="booking-sub">${esc(detail)}</div></article>`}).join('')}
-function renderQuick(){const host=$('quickLook');if(!host)return;const days=state.data?.itinerary||[],now=Date.now();let chosen=days.filter(d=>(d.events||[]).some(e=>new Date(e.iso).getTime()>now)).slice(0,3);if(!chosen.length)chosen=days.slice(-3);const tags=[t().next,t().then,t().later];host.innerHTML=chosen.map((d,i)=>`<article class="card quick"><div class="quick-tag">${esc(tags[i]||t().later)}</div><div class="quick-date">${esc(d.date)}</div><div class="quick-title">${esc(loc(d.title))}</div><div class="quick-sub">${esc(loc(d.sub))}</div></article>`).join('')}
-function renderTimeline(){const host=$('timeline');if(!host)return;const days=state.data?.itinerary||[],now=Date.now(),n=nextEvent(now),openDates=new Set([...host.querySelectorAll('details[open]')].map(x=>x.dataset.date));let autoOpened=false;host.innerHTML=days.map(d=>{const events=d.events||[],hasFuture=events.some(e=>new Date(e.iso).getTime()>now),wasOpen=openDates.has(d.date),open=wasOpen||(!openDates.size&&!autoOpened&&hasFuture);if(open)autoOpened=true;return `<details class="card day" data-date="${esc(d.date)}" ${open?'open':''}><summary class="day-head"><div class="day-date">${esc(d.date)}</div><div><div class="day-title">${esc(loc(d.title))}</div><div class="day-sub">${esc(loc(d.sub))}</div></div><div class="chev">⌄</div></summary><div class="day-body">${events.map(e=>{const ts=new Date(e.iso).getTime(),cls=ts<now?'is-past':(n&&n.iso===e.iso?'is-next':'');return `<div class="event ${cls}"><div class="event-time">${esc(loc(e.time))}</div><div><div class="event-title">${esc(loc(e.title))}</div><div class="event-detail">${esc(loc(e.detail))}</div></div><a class="nav-link" target="_blank" rel="noreferrer" href="${mapUrl(e.place)}" aria-label="${esc(t().directions)}">↗</a></div>`}).join('')}</div></details>`}).join('')}
-function renderRoute(){const svg=$('routeSvg'),nodes=state.data?.trip?.routeNodes||[];setText('routeNote',state.data?.trip?.primaryRoute||'');if(!svg||nodes.length<2)return;const left=38,right=722,y=83,step=(right-left)/(nodes.length-1),pts=nodes.map((_,i)=>[left+i*step,y+(i%2?17:-17)]);let html='<defs><linearGradient id="routeGradient" x1="0" x2="1"><stop offset="0%" stop-color="#56b8c9"/><stop offset="55%" stop-color="#4778d8"/><stop offset="100%" stop-color="#7b72f0"/></linearGradient></defs>';html+=`<path class="line" d="M ${pts.map(p=>p.join(' ')).join(' L ')}"/>`;pts.forEach((p,i)=>{const n=nodes[i];html+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="7"/><text x="${p[0]}" y="${p[1]-20}" text-anchor="middle" font-size="11" font-weight="900">${esc(n.code)}</text><text class="muted" x="${p[0]}" y="${p[1]+29}" text-anchor="middle" font-size="8">${esc(n.label)}</text>`});svg.innerHTML=html}
-function renderAirportOptions(){const host=$('airportFlex');if(!host)return;host.innerHTML=`<div style="grid-column:1/-1"><strong style="font-size:13px">${esc(t().airportFlex)}</strong><div class="booking-sub">${esc(t().airportFlexHint)}</div></div>`+(state.data?.airportOptions||[]).map(x=>`<article class="card airport-option"><small>${esc(loc(x.title))}</small><strong>${esc(x.value)}</strong><p>${esc(loc(x.detail))}</p></article>`).join('')}
-function checklistStatus(x){const bookingId=x.bookingId||CHECKLIST_BOOKING[x.id]||x.id;return state.data?.bookings?.find(b=>b.id===bookingId)?.status||x.status}
-function renderChecklist(){const host=$('todoList');if(!host)return;const items=state.data?.checklist||[];if(!items.length){const msg=state.lang==='en'?'All planned bookings are complete.':state.lang==='zh-TW'?'所有計劃中的預訂均已完成。':'所有计划中的预订均已完成。';host.innerHTML='<div class="card todo"><div class="todo-icon">✅</div><div class="todo-main">'+esc(msg)+'</div></div>';return}host.innerHTML=items.map(x=>{const s=checklistStatus(x);return `<article class="card todo"><div class="todo-icon">${esc(x.icon)}</div><div><div class="todo-main">${esc(loc(x.title))}</div><div class="todo-sub">${esc(loc(x.detail))}</div></div><span class="pill ${statusClass(s)}">${esc(t().status[s]||s)}</span></article>`}).join('')}
-function renderAll(){if(!state.data)return;updateShell();renderBookings();renderQuick();renderTimeline();renderRoute();renderAirportOptions();renderChecklist();updateCountdown();updateNetworkText()}
-function updateNetworkText(){setText('networkBadge',navigator.onLine?t().online:t().offline)}
-function hydrateData(data){data.trip=data.trip||{};data.trip.display=data.trip.display||DEFAULT_PLAN.tripDisplay;data.trip.routeNodes=data.trip.routeNodes||DEFAULT_PLAN.routeNodes;data.itinerary=Array.isArray(data.itinerary)?data.itinerary:DEFAULT_PLAN.itinerary;data.airportOptions=Array.isArray(data.airportOptions)?data.airportOptions:DEFAULT_PLAN.airportOptions;data.checklist=Array.isArray(data.checklist)?data.checklist:DEFAULT_PLAN.checklist;return data}
-function validateData(data){if(!data||typeof data!=='object')throw new Error('Invalid trip data');if(!data.trip?.start||!data.trip?.end)throw new Error('Trip start/end missing');if(!Array.isArray(data.bookings))throw new Error('Bookings array missing');const ids=data.bookings.map(x=>x.id).filter(Boolean);if(new Set(ids).size!==ids.length)throw new Error('Duplicate booking IDs')}
-async function refreshData(user=false){if(state.loading)return;state.loading=true;const b=$('refreshDataButton');if(b){b.disabled=true;b.textContent=t().refreshing}try{const r=await fetch(`${DATA_URL}?v=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw new Error(`trip-data.json ${r.status}`);const data=hydrateData(await r.json());validateData(data);state.data=data;state.lastNextIso=nextEvent()?.iso||null;renderAll();window.dispatchEvent(new CustomEvent('travel:data',{detail:{data}}))}catch(err){recordError(err);console.error('[TravelOS] data refresh failed',err);if(!state.data&&$('bookingGrid'))$('bookingGrid').innerHTML=`<div class="card error-card">${esc(err.message||'Unable to load trip data')}</div>`;if(user&&b)b.textContent=t().retry}finally{state.loading=false;const btn=$('refreshDataButton');if(btn){btn.disabled=false;btn.textContent='↻ '+t().refresh}}}
-function recordError(err){state.errors.push({at:new Date().toISOString(),message:String(err?.message||err)});state.errors=state.errors.slice(-10)}
-function initNavSpy(){const links=[...document.querySelectorAll('.bottom-nav a')],sections=links.map(a=>$(a.dataset.target)).filter(Boolean),update=()=>{let chosen=sections[0];for(const s of sections)if(s.getBoundingClientRect().top<innerHeight*.45)chosen=s;links.forEach(a=>a.classList.toggle('active',a.dataset.target===chosen?.id))};addEventListener('scroll',update,{passive:true});update()}
-function runDiagnostics(log=true){const issues=[];const ids=[...document.querySelectorAll('[id]')].map(n=>n.id),dupes=ids.filter((x,i)=>ids.indexOf(x)!==i);if(dupes.length)issues.push(`Duplicate DOM ids: ${[...new Set(dupes)].join(', ')}`);if(state.lang==='en'){const lines=(document.body?.innerText||'').split('\n').map(s=>s.trim()).filter(Boolean).filter(s=>CJK.test(s));if(lines.length)issues.push(`English UI contains CJK: ${lines.slice(0,8).join(' | ')}`)}if(state.data){const ids=state.data.bookings.map(x=>x.id).filter(Boolean);if(new Set(ids).size!==ids.length)issues.push('Duplicate booking IDs');for(const day of state.data.itinerary||[]){for(const key of ['title','sub'])if(day[key]&&typeof day[key]==='object')for(const l of SUPPORTED)if(!day[key][l])issues.push(`Missing ${l}: itinerary ${day.date}.${key}`);for(const e of day.events||[])for(const key of ['title','detail'])if(e[key]&&typeof e[key]==='object')for(const l of SUPPORTED)if(!e[key][l])issues.push(`Missing ${l}: event ${day.date}.${key}`)}}const report={version:VERSION,language:state.lang,theme:state.theme,dataLoaded:!!state.data,online:navigator.onLine,serviceWorker:!!navigator.serviceWorker?.controller,errors:state.errors,issues};if(log){console.group('[TravelOS diagnostics]');console.log(report);issues.length?console.warn(issues):console.info('No runtime issues detected');console.groupEnd()}return report}
-function tick(){updateCountdown();const iso=nextEvent()?.iso||null;if(iso!==state.lastNextIso){state.lastNextIso=iso;renderTimeline();renderQuick()}}
-async function boot(){initTheme();initLanguage();initNetwork();$('themeButton').onclick=toggleTheme;initNavSpy();addEventListener('error',e=>recordError(e.error||e.message));addEventListener('unhandledrejection',e=>recordError(e.reason));await refreshData(false);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();if(navigator.onLine)refreshData(false)}});if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(recordError))}
-window.TravelOS={version:VERSION,getData:()=>state.data,getLang:()=>state.lang,setLanguage,refreshData,runDiagnostics,localize:loc,ui:t};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]||icons.ticket}"/></svg>`;
+const booked=b=>['BOOKED','PAID'].includes(b.status);
+const lookup=id=>state.data.bookings.find(b=>b.id===id);
+const cat=b=>b.type==='stay'?'hotel':['flight','hotel','car'].includes(b.type)?b.type:'more';
+const nav=(address,label,compact=false)=>!address||/^(待确认|待確認|TBD)$/.test(address)?'':`<a class="action directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(address)}" target="_blank" rel="noreferrer" aria-label="${esc(t().drive+' · '+label)}">${icon('pin')}${compact?'':t().drive}</a>`;
+const button=(id,key,text)=>$(id).innerHTML=icon(key)+esc(text);
+function theme(){
+  const other=state.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=state.theme;
+  $('themeButton').innerHTML=icon(other);
+  $('themeButton').ariaLabel=t()[other];
+  document.querySelector('meta[name=theme-color]').content=state.theme==='dark'?'#071521':'#edf4f9';
+}
+function network(){
+  set('networkBadge',navigator.onLine?t().online:t().offline);
+  $('networkPill').classList.toggle('offline',!navigator.onLine);
+}
+function languageMenu(show){
+  $('languageMenu').hidden=!show;
+  $('languageButton').setAttribute('aria-expanded',show);
+}
+function setLanguage(lang){
+  languageMenu(false);
+  if(!Object.hasOwn(labels,lang)||lang===state.lang)return;
+  state.lang=lang; save('travel.language',lang);
+  renderAll();
+  window.dispatchEvent(new CustomEvent('travel:language',{detail:{lang}}));
+}
+function shell(){
+  const w=t(),d=state.data?.trip?.display;
+  if(!d&&!$('retry'))set('loadState',w.loading);
+  document.documentElement.lang=state.lang;
+  $('mainNav').ariaLabel=w.nav;
+  $('languageButton').ariaLabel=w.choose;
+  set('languageButton',w.lang);
+  $$('[data-language]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.language===state.lang));
+  theme();network();
+  const strings={brandTitle:loc(d?.title)||'West Coast Christmas',brandSub:loc(d?.subtitle),heroTitle:loc(d?.heroTitle),
+    heroSub:loc(d?.heroSubtitle),nextLabel:w.next,upNextTitle:w.overview,routeLabel:w.route,
+    navToday:w.today,navBookings:w.bookings,navPlan:w.plan,navJourney:w.map,navChecklist:w.list,
+    bookingsTitle:w.bookingsTitle,bookingsHint:w.localTime,planTitle:w.allDays,journeyTitle:w.mapTitle,
+    journeyHint:w.mapSub,checklistTitle:w.todo,refreshStatus:''};
+  for(const [id,v] of Object.entries(strings))set(id,v);
+  $('bookingFilters').ariaLabel=w.filters;
+  const reviewed=state.data?.sync?.lastManualReviewDate;
+  set('syncTime',reviewed?w.reviewed+' · '+reviewed:'');
+  button('refreshDataButton','refresh',w.refresh);
+}
+function future(now){
+  return state.data.itinerary.flatMap(d=>d.events.map(e=>({...e,day:d}))).find(e=>Date.parse(e.iso)>now);
+}
+function countdown(){
+  if(!state.data)return;
+  const w=t(),{trip}=state.data,now=Date.now(),start=Date.parse(trip.start),end=Date.parse(trip.end);
+  const before=now<start,over=now>=end,ms=Math.max(0,(before?start:end)-now),secs=Math.floor(ms/1000),days=Math.floor(secs/86400);
+  const pct=before?Math.max(0,100-ms/86400000/1.2):Math.min(100,(now-start)*100/(end-start));
+  const first=state.data.bookings.find(b=>b.type==='flight'&&booked(b));
+  set('journeyValue',over?'✓':before?days:Math.floor(pct));
+  set('journeyUnit',over?w.done:before?days===1?w.day:w.days:'%');
+  set('journeyKicker',over?loc(trip.display.heroSubtitle):before?w.until:w.progress);
+  set('journeyHms',over?w.end:(before?'':count(days,days===1?w.day:w.days)+' ')+[Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60].map(pad).join(' : '));
+  set('journeyDescription',before&&first?`${date(first.date)} · ${first.depart} ${zone(first.from)} · ${first.from}`:over?'':date(trip.end)+' · '+trip.end.slice(11,16)+' ET');
+  $('journeyProgress').style.strokeDashoffset=100-pct;
+  $('journeyBar').hidden=before||over;
+  $('progressFill').style.width=pct+'%';
+  const n=future(now);
+  $('nextEvent').hidden=!n;
+  if(n){
+    set('nextTitle',loc(n.title));
+    const txt=loc(n.time);
+    set('nextMeta',[date(n.iso),txt+(/\d/.test(txt)?' '+stamp(n):'')].join(' · '));
+    $('nextEvent').dataset.day=n.day.startDate;
+  }
+  return n?.iso||null;
+}
+function groups(){
+  const byDate=new Map();
+  for(const b of state.data.bookings.filter(x=>x.type==='flight')){
+    if(!byDate.has(b.date))byDate.set(b.date,[]);
+    byDate.get(b.date).push(b);
+  }
+  return [...byDate.values()];
+}
+function overview(){
+  const flights=groups(),stays=state.data.bookings.filter(b=>cat(b)==='hotel');
+  const items=[...flights.map(group=>({type:'plane',ref:group[0],info:group[0].depart+' '+zone(group[0].from),
+    title:[group[0].from,...group.map(x=>x.to)].join(' → '),when:group[0].date})),
+    ...stays.map(b=>({type:'hotel',ref:b,info:count(b.nights,t().nights),title:(b.shortName||b.name)+' · '+loc(b.display?.label||b.label),when:b.checkIn}))];
+  $('quickLook').innerHTML=items.sort((a,b)=>a.when.localeCompare(b.when)).map(x=>`<button type="button" class="quick" data-jump="${esc(x.ref.id)}"><span class="stop-icon">${icon(x.type)}</span><span class="stop-date">${esc(date(x.when))}</span><b>${esc(x.title)}</b><span class="stop-info">${esc(booked(x.ref)?x.info:t().pending)}</span></button>`).join('');
+}
+function badge(b){
+  const ok=booked(b);
+  return `<span class="badge ${ok?'ok':'pending'}">${ok?icon('done'):''}${ok?(b.type==='flight'&&b.status==='PAID'?t().ticketed:t().confirmed):t().pending}</span>`;
+}
+function flightsCard(group){
+  const first=group[0],w=t(),status=group.find(x=>!booked(x))||first;
+  const head=loc(first.display?.label)||w.flight;
+  return `<article class="card booking flight-card" id="booking-${esc(first.id)}">
+    <div class="card-head"><b>${icon('plane')}${esc(head)} · ${esc(date(first.date))}</b>${badge(status)}</div>
+    ${group.map((b,i)=>`<div class="flight-row">
+      <div><b>${esc(b.from)}</b><div>${esc(b.depart)} <small>${zone(b.from)}</small></div></div>
+      <div class="flight-line"><b>${esc(b.flightNumber)}</b><span>${icon('plane')}</span><small>${esc(mins(b.duration||''))}</small></div>
+      <div><b>${esc(b.to)}</b><div>${esc(b.arrive)} <small>${zone(b.to)}</small></div></div>
+    </div>${b.connectionAfter&&i<group.length-1?`<div class="connection">${icon('clock')}${esc(b.to)} · ${w.connection} ${esc(mins(b.connectionAfter.split(' at ')[0]))}</div>`:''}`).join('')}
+    <details class="flight-meta"><summary>${w.flightMore}${icon('down')}</summary>
+      ${group.map(b=>`<p><strong>${esc(b.flightNumber)}</strong> · ${esc([b.aircraft,b.operator].filter(Boolean).join(' · '))}<br>${esc(loc(b.display?.detail))}</p>`).join('')}
+    </details>
+  </article>`;
+}
+function stayCard(b){
+  const w=t();
+  return `<article class="card booking hotel-card" id="booking-${esc(b.id)}">
+    <div class="card-head"><b>${icon('hotel')}${esc(loc(b.display?.label||b.label))}</b>${badge(b)}</div>
+    <h3>${esc(b.name)}</h3>
+    <div class="dates">
+      <div><small>${w.checkin}</small><b>${esc(date(b.checkIn))}</b><span>${esc(b.checkInTime)}</span></div>
+      <span>${esc(count(b.nights,w.nights))}</span>
+      <div><small>${w.checkout}</small><b>${esc(date(b.checkOut))}</b><span>${esc(b.checkOutTime)}</span></div>
+    </div>
+    <p>${esc(loc(b.display?.detail)||b.roomType)}${b.parking==='on-site'?` <span class="park">${w.parking}</span>`:''}</p>
+    <div class="address"><span>${esc(b.address)}</span>${booked(b)?nav(b.address,b.name):''}</div>
+  </article>`;
+}
+function carCard(b){
+  const w=t(),place=b.dropoffAddress||b.pickupAddress;
+  return `<article class="card booking car-card" id="booking-${esc(b.id)}">
+    <div class="card-head"><b>${icon('car')}${esc(b.provider||w.car)} · ${esc(count(b.seats,w.seats))}</b>${badge(b)}</div>
+    <div class="car-layout"><div><h3>${esc([b.year,b.name].filter(Boolean).join(' '))}</h3>
+      <div class="car-dates">
+        <div><small>${w.pickup} · ${esc(b.pickup)}</small><b>${esc(date(b.pickupDate))} · ${esc(b.pickupTime)} PT</b></div>
+        <div><small>${w.dropoff} · ${esc(b.dropoff)}</small><b>${esc(date(b.dropoffDate))} · ${esc(b.dropoffTime)} PT</b></div>
+      </div>
+    </div><div class="handoff"><p>${esc(loc(b.display?.detail))}</p>
+      <div class="address"><span>${esc(place)}</span>${booked(b)?nav(place,b.pickup||b.name):''}</div>
+    </div></div>
+  </article>`;
+}
+function applyFilter(filter){
+  state.filter=filter;
+  $$('#bookingFilters button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.filter===filter));
+  $$('[data-category]').forEach(group=>group.hidden=filter!=='all'&&filter!==group.dataset.category);
+}
+function bookings(){
+  const list=state.data.bookings,w=t(),done=list.filter(booked).length;
+  $('tripOpsDashboard').innerHTML=`<span class="badge ${done===list.length?'ok':'pending'}">${done===list.length?icon('done'):''}${done} / ${list.length} ${w.status}</span>`;
+  const categories=['flight','hotel','car','more'].filter(k=>list.some(b=>cat(b)===k));
+  $('bookingFilters').innerHTML=['all',...categories].map(k=>`<button type="button" data-filter="${k}">${icon(({flight:'plane',all:'grid'})[k]||k)}${w[k]}</button>`).join('');
+  const open=new Set($$('.flight-meta[open]').map(el=>el.parentElement.id));
+  $('bookingGrid').innerHTML=categories.map(k=>{
+    const items=list.filter(x=>cat(x)===k);
+    const html=k==='flight'?groups().map(flightsCard):items.map(b=>k==='hotel'?stayCard(b):k==='car'?carCard(b):
+      `<article class="card booking"><div class="card-head"><b>${esc(b.name||loc(b.display?.label)||b.label)}</b>${badge(b)}</div></article>`);
+    return `<div data-category="${k}">${html.join('')}</div>`;
+  }).join('');
+  $$('.flight-meta').forEach(el=>{el.open=open.has(el.parentElement.id)});
+  applyFilter(categories.includes(state.filter)?state.filter:'all');
+}
+function dayAt(now){
+  const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(now);
+  return state.data.itinerary.find(d=>d.endDate>=key)?.startDate||state.data.itinerary.at(-1)?.startDate;
+}
+function expander(){
+  const open=$$('.day:not([open])').length===0;
+  set('toggleDays',open?t().collapse:t().expand);
+}
+function timeline(first=false){
+  const host=$('timeline'),now=Date.now(),w=t();
+  const old=new Set($$('.day[open]').map(d=>d.dataset.date));
+  const active=dayAt(now);
+  host.innerHTML=state.data.itinerary.map(d=>{
+    const expanded=first?d.startDate===active:old.has(d.startDate);
+    const stay=lookup(d.stayId);
+    const events=d.events.map(e=>{
+      const time=loc(e.time),zoneText=/\d/.test(time)?stamp(e):'';
+      const b=lookup(e.bookingId);
+      const title=loc(e.title);
+      return `<div class="event ${e.iso===state.next?'is-next':''}">
+        <div class="event-time">${esc(time)} <small>${zoneText}</small></div>
+        <div><b>${esc(title)}</b><div class="event-detail">${esc(b&&!booked(b)?w.pending:loc(e.detail))}</div></div>
+        ${!b||booked(b)?nav(e.place,title,true):''}
+      </div>`;
+    }).join('');
+    const overnight=stay&&booked(stay)?`<button type="button" class="overnight" data-jump="${esc(stay.id)}">${icon('hotel')}${w.stay} · ${esc(stay.shortName||stay.name)} ${esc(stay.label)}</button>`:'';
+    return `<details id="day-${esc(d.startDate)}" class="day" data-date="${esc(d.startDate)}" ${expanded?'open':''}>
+      <summary><span class="day-date">${esc(d.date)}</span><span><b>${esc(loc(d.title))}</b><span class="day-sub">${esc(loc(d.sub))}</span></span>${icon('down')}</summary>
+      <div class="day-body">${events}${overnight}</div></details>`;
+  }).join('');
+  expander();
+}
+function checklistStats(){
+  const done=state.data.checklist.filter(x=>state.checked.has(x.id)).length;
+  set('checklistHint',done+' / '+state.data.checklist.length+' '+t().done);
+  set('localNote',state.persistent?t().saved:t().temporary);
+}
+function checklist(){
+  $('todoList').innerHTML=state.data.checklist.map(x=>`<label class="todo"><input type="checkbox" data-item="${esc(x.id)}" ${state.checked.has(x.id)?'checked':''}><span>${esc(loc(x.title))}</span></label>`).join('');
+  checklistStats();
+}
+function renderAll(first=false){
+  shell();
+  if(!state.data)return;
+  $('today').hidden=false;
+  $('loadState').hidden=true;
+  state.next=countdown();
+  overview(); bookings(); timeline(first); checklist();
+}
+function tick(){
+  if(!state.data)return;
+  const next=countdown();
+  if(next!==state.next){state.next=next;timeline()}
+}
+function recordError(error){
+  state.errors.push(String(error?.name||'LoadError'));
+  if(state.errors.length>10)state.errors.shift();
+}
+async function refreshData(user=false){
+  if(state.loading)return;
+  state.loading=true;
+  const refresh=$('refreshDataButton');
+  refresh.disabled=true;
+  if(user)set('refreshStatus',t().loading);
+  const controller=new AbortController(),stop=setTimeout(()=>controller.abort(),10000);
+  try{
+    const r=await fetch('./trip-data.json?v=43',{cache:'no-store',signal:controller.signal});
+    if(!r.ok)throw Error('load failed');
+    const data=read(await r.json()),first=!state.data;
+    if(first||JSON.stringify(data)!==JSON.stringify(state.data)){
+      state.data=data;
+      if(first){
+        try{state.checked=new Set(JSON.parse(get('travel.check.'+data.trip.id)||'[]'))}catch{}
+      }
+      renderAll(first);
+      window.dispatchEvent(new CustomEvent('travel:data',{detail:{data}}));
+    }
+    if(user)set('refreshStatus',r.headers.get('X-Travel-Offline')?t().offline:t().updated);
+  }catch(error){
+    recordError(error);
+    if(!state.data){
+      $('loadState').innerHTML=`${t().failed} <button class="action" id="retry" type="button">${t().retry}</button>`;
+      $('retry').onclick=()=>refreshData(true);
+    }
+    if(user)set('refreshStatus',t().failed);
+  }finally{clearTimeout(stop);refresh.disabled=false;state.loading=false}
+}
+function spy(){
+  const links=$$('.bottom-nav a'),sections=links.map(a=>$(a.dataset.target));
+  let active=sections[0];
+  for(const section of sections)if(section.getBoundingClientRect().top<innerHeight*.35)active=section;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-8)active=sections.at(-1);
+  for(const link of links){
+    const current=link.dataset.target===active.id;
+    link.classList.toggle('active',current);
+    if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+  }
+}
+function visit(el){
+  if(!el)return;
+  el.tabIndex=-1;
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start'});
+}
+function wire(){
+  $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  $('languageButton').onclick=()=>languageMenu($('languageMenu').hidden);
+  $$('[data-language]').forEach(b=>b.onclick=()=>{setLanguage(b.dataset.language);$('languageButton').focus()});
+  $('themeButton').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';save('travel.theme',state.theme);theme()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('languageMenu').hidden){languageMenu(false);$('languageButton').focus()}});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.actions'))languageMenu(false);
+    const btn=e.target.closest('[data-jump]');
+    if(btn){applyFilter('all');visit($('booking-'+btn.dataset.jump))}
+  });
+  $('nextEvent').onclick=()=>{
+    const day=$('day-'+$('nextEvent').dataset.day);
+    if(day){day.open=true;visit(day)}
+  };
+  $('bookingFilters').onclick=e=>{
+    const btn=e.target.closest('[data-filter]');
+    if(btn)applyFilter(btn.dataset.filter);
+  };
+  $('timeline').addEventListener('toggle',expander,true);
+  $('toggleDays').onclick=()=>{
+    const open=$$('.day:not([open])').length>0;
+    $$('.day').forEach(d=>d.open=open);
+    expander();
+  };
+  $('todoList').onchange=e=>{
+    const id=e.target.dataset.item;
+    if(!id)return;
+    if(e.target.checked)state.checked.add(id);else state.checked.delete(id);
+    state.persistent=save('travel.check.'+state.data.trip.id,JSON.stringify([...state.checked]));
+    checklistStats();
+  };
+  $('refreshDataButton').onclick=()=>refreshData(true);
+  addEventListener('scroll',spy,{passive:true});
+  addEventListener('online',()=>{network();refreshData()});
+  addEventListener('offline',network);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(navigator.onLine)refreshData()}});
+  addEventListener('error',e=>recordError(e.error));
+  addEventListener('unhandledrejection',e=>recordError(e.reason));
+}
+function runDiagnostics(){
+  const ids=$$('[id]').map(x=>x.id),issues=[];
+  if(new Set(ids).size!==ids.length)issues.push('Duplicate id');
+  if(state.lang==='en'&&/[\u3400-\u9fff]/.test(document.body.innerText.replace(/简体中文|繁體中文/g,'')))issues.push('Mixed languages');
+  return {version:VERSION,language:state.lang,theme:state.theme,dataLoaded:!!state.data,online:navigator.onLine,serviceWorker:!!navigator.serviceWorker?.controller,errors:state.errors,issues};
+}
+window.TravelOS={version:VERSION,getData:()=>state.data,getLang:()=>state.lang,setLanguage,refreshData,runDiagnostics,localize:loc,ui:t,icon};
+wire();shell();
+refreshData().then(()=>{
+  const section=document.getElementById(location.hash.slice(1));
+  if(section&&section.matches('main section, .day, .booking')){
+    if(section.classList.contains('day'))section.open=true;
+    section.scrollIntoView({behavior:'instant'});
+  }
+  spy();
+});
+setInterval(tick,1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(recordError);
 })();

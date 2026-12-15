@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "trip": {
     "id": "west-coast-christmas-2026",
     "title": "West Coast Christmas 2026",
@@ -8,27 +8,27 @@
     "travelers": 4,
     "buffer": null,
     "planStatus": "PRIMARY_PLAN",
-    "primaryRoute": "Home → LNS → ORD → LAX → Thousand Oaks → San Jose → Thousand Oaks → LAX → ORD → LNS → Home",
+    "primaryRoute": "Downingtown → LNS → ORD → LAX → Thousand Oaks → Cupertino / San Jose → Thousand Oaks → LAX → ORD → LNS → Downingtown",
     "display": {
       "title": {
         "zh-CN": "西海岸圣诞公路之旅",
         "zh-TW": "西海岸聖誕公路之旅",
-        "en": "West Coast Christmas Road Trip"
+        "en": "West Coast Christmas"
       },
       "subtitle": {
-        "zh-CN": "2026年12月24日 → 2027年1月4日 · 一家四口",
-        "zh-TW": "2026年12月24日 → 2027年1月4日 · 一家四口",
-        "en": "Dec 24, 2026 → Jan 4, 2027 · Family of 4"
+        "zh-CN": "2026/12/24 – 2027/01/04",
+        "zh-TW": "2026/12/24 – 2027/01/04",
+        "en": "Dec 24, 2026 – Jan 4, 2027"
       },
       "heroTitle": {
-        "zh-CN": "西海岸圣诞公路之旅 ✨",
-        "zh-TW": "西海岸聖誕公路之旅 ✨",
-        "en": "West Coast Christmas Road Trip ✨"
+        "zh-CN": "洛杉矶与湾区",
+        "zh-TW": "洛杉磯與灣區",
+        "en": "Los Angeles & the Bay Area"
       },
       "heroSubtitle": {
-        "zh-CN": "Home → LNS → ORD → LAX → Thousand Oaks → San Jose → Thousand Oaks → LAX → ORD → LNS → Home",
-        "zh-TW": "Home → LNS → ORD → LAX → Thousand Oaks → San Jose → Thousand Oaks → LAX → ORD → LNS → Home",
-        "en": "Home → LNS → ORD → LAX → Thousand Oaks → San Jose → Thousand Oaks → LAX → ORD → LNS → Home"
+        "zh-CN": "一家四口 · 12 天 11 晚",
+        "zh-TW": "一家四口 · 12 天 11 晚",
+        "en": "Family of four · 12 days, 11 nights"
       }
     },
     "routeNodes": [
@@ -53,8 +53,8 @@
         "label": "Thousand Oaks"
       },
       {
-        "code": "SJC",
-        "label": "San Jose"
+        "code": "CUP",
+        "label": "Cupertino"
       },
       {
         "code": "TO",
@@ -83,7 +83,7 @@
         {
           "id": "home",
           "name": "Downingtown",
-          "short": "HOME",
+          "short": "Downingtown",
           "lat": 40.0065,
           "lng": -75.7033,
           "query": "Downingtown, PA",
@@ -119,7 +119,7 @@
         {
           "id": "to",
           "name": "Thousand Oaks",
-          "short": "TO",
+          "short": "Thousand Oaks",
           "lat": 34.1706,
           "lng": -118.8376,
           "query": "Thousand Oaks, CA",
@@ -131,11 +131,11 @@
         },
         {
           "id": "sj",
-          "name": "San Jose",
-          "short": "SJC",
-          "lat": 37.3382,
-          "lng": -121.8863,
-          "query": "San Jose, CA",
+          "name": "Cupertino / San Jose",
+          "short": "Cupertino",
+          "lat": 37.323,
+          "lng": -122.0322,
+          "query": "Cupertino, CA",
           "kind": "stay",
           "bookingIds": [
             "hotel-san-jose"
@@ -225,8 +225,7 @@
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
     "lastWriteAt": "2026-12-10 12:50 EST",
-    "lastManualReviewDate": "2026-12-10",
-    "lastManualReviewResult": "3 Marriott stays reconciled against confirmation emails; flight receipt checked; Turo booking retained from prior confirmation."
+    "lastManualReviewDate": "2026-12-15"
   },
   "bookings": [
     {
@@ -245,7 +244,19 @@
       "aircraft": "Bombardier CRJ200",
       "operator": "SkyWest DBA United Express",
       "connectionAfter": "1h 45m at ORD",
-      "detail": "United Economy (L) · Meals are not offered on this flight."
+      "display": {
+        "detail": {
+          "zh-CN": "United Economy · 本段不供餐",
+          "zh-TW": "United Economy · 本段不供餐",
+          "en": "United Economy · No meal service"
+        },
+        "label": {
+          "zh-CN": "去程",
+          "zh-TW": "去程",
+          "en": "Outbound"
+        }
+      },
+      "detail": "United Economy · No meal service"
     },
     {
       "id": "flight-outbound-2",
@@ -262,19 +273,31 @@
       "duration": "4h 32m",
       "aircraft": "Boeing 777-200",
       "operator": "United Airlines",
-      "detail": "United Economy (L) · Meals available for purchase."
+      "display": {
+        "detail": {
+          "zh-CN": "United Economy · 机上提供餐点选购",
+          "zh-TW": "United Economy · 機上提供餐點選購",
+          "en": "United Economy · Buy-on-board menu"
+        },
+        "label": {
+          "zh-CN": "去程",
+          "zh-TW": "去程",
+          "en": "Outbound"
+        }
+      },
+      "detail": "United Economy · Buy-on-board menu"
     },
     {
       "id": "car-california",
       "type": "car",
       "label": "California road-trip rental",
       "status": "BOOKED",
-      "name": "2021 Tesla Model X Long Range Plus · 7 seats",
+      "name": "Tesla Model X Long Range Plus",
       "pickup": "Thousand Oaks",
       "dropoff": "Thousand Oaks",
       "pickupDate": "2026-12-24",
       "dropoffDate": "2027-01-04",
-      "detail": "Turo trip confirmed. Pickup Dec 24 at 10:00 AM and return Jan 4 at 8:00 PM, both in Thousand Oaks. Friend airport pickup/dropoff is planned; primary guest handoff and any additional-driver approval must comply with Turo. FSD, Tesla App access, protection selections, and paid amount remain unverified.",
+      "detail": "A friend plans to handle both LAX transfers. Pick up and return the car in Thousand Oaks. For pickup, take the N Wilbur Rd entrance to level 3.",
       "provider": "Turo",
       "seats": 7,
       "pickupTime": "10:00",
@@ -282,31 +305,30 @@
       "timeZone": "PST",
       "pickupAddress": "Janss Mall Parking Garage (3rd Floor via N Wilbur Rd Entrance), 275 N Moorpark Rd, Thousand Oaks, CA 91360",
       "dropoffAddress": "Janss Mall Parking Garage, 275 N Moorpark Rd, Thousand Oaks, CA 91360",
-      "listingUrl": "https://turo.com/us/en/suv-rental/united-states/thousand-oaks-ca/tesla/model-x/3574609",
       "display": {
         "label": {
-          "zh-CN": "已预订 · Turo 全程租车",
-          "zh-TW": "已預訂 · Turo 全程租車",
-          "en": "Booked · Turo rental"
+          "zh-CN": "加州自驾",
+          "zh-TW": "加州自駕",
+          "en": "California drive"
         },
         "detail": {
-          "zh-CN": "已确认预订。计划由朋友接送 LAX；车辆实际在 Thousand Oaks 交接，须确认 Turo primary guest 完成交接及其他驾驶者获得授权。FSD、Tesla App access、最终保险方案及实付价格待核实。",
-          "zh-TW": "已確認預訂。計劃由朋友接送 LAX；車輛實際在 Thousand Oaks 交接，須確認 Turo primary guest 完成交接及其他駕駛者獲得授權。FSD、Tesla App access、最終保護方案及實付價格待核實。",
-          "en": "Booking confirmed. A friend plans to handle LAX pickup/dropoff; actual vehicle handoff is in Thousand Oaks. Confirm that the Turo primary guest handles check-in/out and all drivers are authorized. FSD, Tesla App access, final protection, and amount paid remain unverified."
+          "zh-CN": "朋友计划在 LAX 接送。车辆在 Thousand Oaks 交接，取车时从 N Wilbur Rd 入口上三楼。",
+          "zh-TW": "朋友計畫在 LAX 接送。車輛在 Thousand Oaks 交接，取車時從 N Wilbur Rd 入口上三樓。",
+          "en": "A friend plans to handle both LAX transfers. Pick up and return the car in Thousand Oaks. For pickup, take the N Wilbur Rd entrance to level 3."
         }
-      }
+      },
+      "year": 2021
     },
     {
       "id": "hotel-thousand-oaks-1",
       "type": "hotel",
-      "label": "Thousand Oaks stay 1",
+      "label": "Thousand Oaks",
       "status": "BOOKED",
       "name": "Courtyard by Marriott Thousand Oaks Ventura County",
       "checkIn": "2026-12-24",
       "checkOut": "2026-12-28",
       "nights": 4,
       "address": "1710 Newbury Road, Thousand Oaks, CA 91320, USA",
-      "detail": "2 King Beds + Sofa Bed · $797.55 incl. taxes; parking $20/night (est. $80). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $796.17 on Dec 11, not verified paid.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "417ee7c26cfa38f0b36caae7e9968dc2d00667965b7ac4f0c6bcc3fd8c17df69",
@@ -314,41 +336,35 @@
       },
       "rooms": 1,
       "roomType": "2 King Beds, Sofa bed",
-      "roomTotal": 797.55,
-      "parkingPerNight": 20,
-      "estimatedPrepayment": 796.17,
-      "cancellationFeeQuoted": 796.17,
       "provider": "Marriott",
-      "currency": "USD",
       "checkInTime": "15:00",
       "checkOutTime": "12:00",
-      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
-      "scheduledPaymentDate": "2026-12-11",
-      "paymentStatus": "UNVERIFIED",
+      "shortName": "Courtyard",
       "display": {
-        "name": {
-          "zh-CN": "Courtyard by Marriott Thousand Oaks Ventura County",
-          "zh-TW": "Courtyard by Marriott Thousand Oaks Ventura County",
-          "en": "Courtyard by Marriott Thousand Oaks Ventura County"
+        "label": {
+          "zh-CN": "Thousand Oaks",
+          "zh-TW": "Thousand Oaks",
+          "en": "Thousand Oaks"
         },
         "detail": {
-          "zh-CN": "2 King Beds + Sofa Bed · 含税 $797.55；停车 $20/晚（预计 $80）。12/11 17:59 PST 前免费取消；邮件列示 12/11 预扣 $796.17，实际付款待核实。",
-          "zh-TW": "2 King Beds + Sofa Bed · 含稅 $797.55；停車 $20/晚（預計 $80）。12/11 17:59 PST 前免費取消；郵件列示 12/11 預扣 $796.17，實際付款待核實。",
-          "en": "2 King Beds + Sofa Bed · $797.55 incl. taxes; parking $20/night (est. $80). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $796.17 on Dec 11, not verified paid."
+          "zh-CN": "1 间客房，2 张 King 床和 1 张沙发床。",
+          "zh-TW": "1 間客房，2 張 King 床和 1 張沙發床。",
+          "en": "One room with two king beds and a sofa bed."
         }
-      }
+      },
+      "detail": "One room with two king beds and a sofa bed.",
+      "parking": "on-site"
     },
     {
       "id": "hotel-san-jose",
       "type": "hotel",
-      "label": "San Jose stay",
+      "label": "Cupertino",
       "status": "BOOKED",
       "name": "Aloft by Marriott Cupertino",
       "checkIn": "2026-12-28",
       "checkOut": "2026-12-30",
       "nights": 2,
       "address": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA",
-      "detail": "Two King rooms, $255.30 each incl. taxes; total $510.60, free parking. Free cancellation until Dec 11, 5:59 PM PST; email quotes $254.86 prepayment without explicitly stating whether charged per room. Payment unverified.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "b99fdb06a8711a08f5efc7c295bbc5d7dd2e123bac57d4816786a80b5260a679",
@@ -356,41 +372,35 @@
       },
       "rooms": 2,
       "roomType": "2 rooms, 1 King Bed each",
-      "roomTotal": 510.6,
-      "parkingPerNight": 0,
-      "cancellationFeeQuoted": 254.86,
       "provider": "Marriott",
-      "currency": "USD",
       "checkInTime": "15:00",
       "checkOutTime": "12:00",
-      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
-      "scheduledPaymentDate": "2026-12-11",
-      "paymentStatus": "UNVERIFIED",
+      "shortName": "Aloft",
       "display": {
-        "name": {
-          "zh-CN": "Aloft by Marriott Cupertino",
-          "zh-TW": "Aloft by Marriott Cupertino",
-          "en": "Aloft by Marriott Cupertino"
+        "label": {
+          "zh-CN": "Cupertino",
+          "zh-TW": "Cupertino",
+          "en": "Cupertino"
         },
         "detail": {
-          "zh-CN": "两间 King 客房，各 $255.30 含税；合计 $510.60，免费停车。12/11 17:59 PST 前免费取消；邮件列示预扣 $254.86（未明确是否逐间计收），实际付款待核实。",
-          "zh-TW": "兩間 King 客房，各 $255.30 含稅；合計 $510.60，免費停車。12/11 17:59 PST 前免費取消；郵件列示預扣 $254.86（未明確是否逐間計收），實際付款待核實。",
-          "en": "Two King rooms, $255.30 each incl. taxes; total $510.60, free parking. Free cancellation until Dec 11, 5:59 PM PST; email quotes $254.86 prepayment without explicitly stating whether charged per room. Payment unverified."
+          "zh-CN": "2 间独立客房，每间 1 张 King 床。",
+          "zh-TW": "2 間獨立客房，每間 1 張 King 床。",
+          "en": "Two separate rooms, each with one king bed."
         }
       },
-      "prepaymentAmountQuoted": 254.86
+      "detail": "Two separate rooms, each with one king bed.",
+      "parking": "on-site"
     },
     {
       "id": "hotel-thousand-oaks-2",
       "type": "hotel",
-      "label": "Thousand Oaks stay 2",
+      "label": "Thousand Oaks",
       "status": "BOOKED",
       "name": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
       "checkIn": "2026-12-30",
       "checkOut": "2027-01-04",
       "nights": 5,
       "address": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
-      "detail": "Two-Bedroom Suite · King + Queen + Sofa Bed, full kitchen and living room. $1,094.75 incl. taxes; parking $20/night (est. $100). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $1,092.84 on Dec 11, not verified paid.",
       "source": {
         "provider": "Marriott Bonvoy",
         "key": "74d21ec1ba538d963414d25985ae8d2d0118730c1b662b941b35256c35e978ef",
@@ -398,29 +408,24 @@
       },
       "rooms": 1,
       "roomType": "2 Bedroom Suite, 1 King Bed, 1 Queen Bed, Full Kitchen, Sofa bed, Living Room",
-      "roomTotal": 1094.75,
-      "parkingPerNight": 20,
-      "estimatedPrepayment": 1092.84,
-      "cancellationFeeQuoted": 1092.84,
       "provider": "Marriott",
-      "currency": "USD",
       "checkInTime": "15:00",
       "checkOutTime": "12:00",
-      "freeCancellationUntil": "2026-12-11T17:59:00-08:00",
-      "scheduledPaymentDate": "2026-12-11",
-      "paymentStatus": "UNVERIFIED",
+      "shortName": "TownePlace Suites",
       "display": {
-        "name": {
-          "zh-CN": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
-          "zh-TW": "TownePlace Suites by Marriott Thousand Oaks Ventura County",
-          "en": "TownePlace Suites by Marriott Thousand Oaks Ventura County"
+        "label": {
+          "zh-CN": "Thousand Oaks",
+          "zh-TW": "Thousand Oaks",
+          "en": "Thousand Oaks"
         },
         "detail": {
-          "zh-CN": "Two-Bedroom Suite · King + Queen + Sofa Bed，完整厨房及客厅。含税 $1,094.75；停车 $20/晚（预计 $100）。12/11 17:59 PST 前免费取消；邮件列示 12/11 预扣 $1,092.84，实际付款待核实。",
-          "zh-TW": "Two-Bedroom Suite · King + Queen + Sofa Bed，完整廚房及客廳。含稅 $1,094.75；停車 $20/晚（預計 $100）。12/11 17:59 PST 前免費取消；郵件列示 12/11 預扣 $1,092.84，實際付款待核實。",
-          "en": "Two-Bedroom Suite · King + Queen + Sofa Bed, full kitchen and living room. $1,094.75 incl. taxes; parking $20/night (est. $100). Free cancellation until Dec 11, 5:59 PM PST; scheduled prepayment $1,092.84 on Dec 11, not verified paid."
+          "zh-CN": "两卧室套房，配 King 床、Queen 床和沙发床，另有全套厨房和客厅。",
+          "zh-TW": "兩臥室套房，配 King 床、Queen 床和沙發床，另有全套廚房和客廳。",
+          "en": "Two-bedroom suite with a king, a queen, a sofa bed, a full kitchen and a living room."
         }
-      }
+      },
+      "detail": "Two-bedroom suite with a king, a queen, a sofa bed, a full kitchen and a living room.",
+      "parking": "on-site"
     },
     {
       "id": "flight-return-1",
@@ -438,7 +443,19 @@
       "aircraft": "Airbus A321",
       "operator": "United Airlines",
       "connectionAfter": "2h 11m at ORD",
-      "detail": "United Economy (T) · Meals available for purchase."
+      "display": {
+        "detail": {
+          "zh-CN": "United Economy · 机上提供餐点选购",
+          "zh-TW": "United Economy · 機上提供餐點選購",
+          "en": "United Economy · Buy-on-board menu"
+        },
+        "label": {
+          "zh-CN": "返程",
+          "zh-TW": "回程",
+          "en": "Return"
+        }
+      },
+      "detail": "United Economy · Buy-on-board menu"
     },
     {
       "id": "flight-return-2",
@@ -455,79 +472,60 @@
       "duration": "2h 06m",
       "aircraft": "Bombardier CRJ200",
       "operator": "SkyWest DBA United Express",
-      "detail": "United Economy (T) · Meals are not offered on this flight."
+      "display": {
+        "detail": {
+          "zh-CN": "United Economy · 本段不供餐",
+          "zh-TW": "United Economy · 本段不供餐",
+          "en": "United Economy · No meal service"
+        },
+        "label": {
+          "zh-CN": "返程",
+          "zh-TW": "回程",
+          "en": "Return"
+        }
+      },
+      "detail": "United Economy · No meal service"
     }
   ],
   "reservations": [],
-  "planning": {
-    "booked": [
-      "12/24 United LNS → ORD → LAX, 09:47–15:27",
-      "1/4 United LAX → ORD → LNS, 08:15–19:56",
-      "United Economy round-trip airfare paid: $1,762.65",
-      "Turo 2021 Tesla Model X Long Range Plus (7 seats) BOOKED: Thousand Oaks pickup 12/24 10:00 PST; return 1/4 20:00 PST at Janss Mall Parking Garage. Final paid total not verified.",
-      "Courtyard by Marriott Thousand Oaks Ventura County · 2026-12-24 to 2026-12-28 · 4 nights · 1 room(s) · BOOKED · $797.55 incl. taxes; payment not verified.",
-      "Aloft by Marriott Cupertino · 2026-12-28 to 2026-12-30 · 2 nights · 2 room(s) · BOOKED · $510.60 incl. taxes; payment not verified.",
-      "TownePlace Suites by Marriott Thousand Oaks Ventura County · 2026-12-30 to 2027-01-04 · 5 nights · 1 room(s) · BOOKED · $1094.75 incl. taxes; payment not verified."
-    ],
-    "planned": [
-      "Drive Thousand Oaks → Cupertino on Dec 28",
-      "Full Bay Area day on Dec 29",
-      "Drive Cupertino → Thousand Oaks on Dec 30",
-      "Stay in Thousand Oaks through Jan 4"
-    ],
-    "flex": [
-      "Exact northbound road-trip departure time can move based on visits and hotel pricing",
-      "Friend airport pickup/dropoff arrangement planned; Turo primary guest check-in/out, authorized additional drivers, and FSD still need confirmation."
-    ]
-  },
-  "costs": {
-    "airfarePaid": 1762.65,
-    "airfareCurrency": "USD",
-    "airfareStatus": "PAID",
-    "rentalCar": "BOOKED",
-    "hotels": "BOOKED",
-    "hotelTotal": 2402.9,
-    "hotelParkingEstimated": 180,
-    "hotelTotalIncludingParking": 2582.9,
-    "knownTripCostExcludingRentalAndIncidentals": 4345.55,
-    "currency": "USD",
-    "hotelPaymentStatus": "UNVERIFIED"
-  },
   "itinerary": [
     {
       "date": "12/24",
-      "map": "LNS/LAX",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
       "title": {
-        "zh-CN": "Home → LNS → ORD → LAX → Thousand Oaks",
-        "zh-TW": "Home → LNS → ORD → LAX → Thousand Oaks",
-        "en": "Home → LNS → ORD → LAX → Thousand Oaks"
+        "zh-CN": "飞往洛杉矶",
+        "zh-TW": "飛往洛杉磯",
+        "en": "Fly to Los Angeles"
       },
       "sub": {
-        "zh-CN": "经 ORD 抵达 LAX；朋友计划接机，入住 Courtyard Thousand Oaks。",
-        "zh-TW": "經 ORD 抵達 LAX；朋友計劃接機，入住 Courtyard Thousand Oaks。",
-        "en": "Connect via ORD to LAX; friend plans airport pickup, then check in at Courtyard Thousand Oaks."
+        "zh-CN": "从 Lancaster 出发，经芝加哥转机。",
+        "zh-TW": "從 Lancaster 出發，經芝加哥轉機。",
+        "en": "Depart Lancaster and connect in Chicago."
       },
       "events": [
         {
+          "iso": "2026-12-24T07:30:00-05:00",
           "time": {
             "zh-CN": "约 07:30",
             "zh-TW": "約 07:30",
-            "en": "~7:30 AM"
+            "en": "~07:30"
           },
           "title": {
-            "zh-CN": "Home → LNS",
-            "zh-TW": "Home → LNS",
-            "en": "Home → LNS"
+            "zh-CN": "前往 Lancaster 机场",
+            "zh-TW": "前往 Lancaster 機場",
+            "en": "Leave for LNS"
           },
           "detail": {
-            "zh-CN": "开车前往 Lancaster Airport；LNS 旅客停车免费，无需作为预订项目。",
-            "zh-TW": "開車前往 Lancaster Airport；LNS 旅客停車免費，無需作為預訂項目。",
-            "en": "Drive to Lancaster Airport. Passenger parking at LNS is free and is not a booking item."
+            "zh-CN": "暂定出发时间。到达 LNS 后停车，记下停车位置。",
+            "zh-TW": "暫定出發時間。抵達 LNS 後停車，記下停車位置。",
+            "en": "Tentative departure. Park at LNS and note where you left the car."
           },
-          "iso": "2026-12-24T07:30:00-05:00",
-          "place": "Lancaster Airport, PA"
+          "place": "Lancaster Airport, PA",
+          "flex": true
         },
         {
+          "iso": "2026-12-24T09:47:00-05:00",
           "time": "09:47",
           "title": {
             "zh-CN": "UA6055 · LNS → ORD",
@@ -535,14 +533,15 @@
             "en": "UA6055 · LNS → ORD"
           },
           "detail": {
-            "zh-CN": "09:47 起飞，11:10 抵达；ORD 转机 1 小时 45 分。",
-            "zh-TW": "09:47 起飛，11:10 抵達；ORD 轉機 1 小時 45 分。",
-            "en": "Departs 9:47 AM, arrives 11:10 AM; 1h 45m connection at ORD."
+            "zh-CN": "11:10 CT 抵达芝加哥，转机 1 小时 45 分。",
+            "zh-TW": "11:10 CT 抵達芝加哥，轉機 1 小時 45 分。",
+            "en": "Arrive in Chicago at 11:10 CT with 1 h 45 min to connect."
           },
-          "iso": "2026-12-24T09:47:00-05:00",
-          "place": "Lancaster Airport, PA"
+          "place": "",
+          "bookingId": "flight-outbound-1"
         },
         {
+          "iso": "2026-12-24T12:55:00-06:00",
           "time": "12:55",
           "title": {
             "zh-CN": "UA1363 · ORD → LAX",
@@ -550,300 +549,353 @@
             "en": "UA1363 · ORD → LAX"
           },
           "detail": {
-            "zh-CN": "12:55 起飞，15:27 抵达 LAX。",
-            "zh-TW": "12:55 起飛，15:27 抵達 LAX。",
-            "en": "Departs 12:55 PM, arrives LAX at 3:27 PM."
+            "zh-CN": "15:27 PT 抵达洛杉矶。",
+            "zh-TW": "15:27 PT 抵達洛杉磯。",
+            "en": "Land in Los Angeles at 15:27 PT."
           },
-          "iso": "2026-12-24T12:55:00-06:00",
-          "place": "Chicago O'Hare International Airport"
+          "place": "",
+          "bookingId": "flight-outbound-2"
         },
         {
+          "iso": "2026-12-24T15:27:00-08:00",
           "time": {
             "zh-CN": "抵达后",
             "zh-TW": "抵達後",
-            "en": "After arrival"
+            "en": "On arrival"
           },
           "title": {
-            "zh-CN": "朋友计划驾驶 Model X 到 LAX 接机",
-            "zh-TW": "朋友計劃駕駛 Model X 到 LAX 接機",
-            "en": "Friend plans LAX pickup in the Model X"
+            "zh-CN": "在 LAX 与朋友会合",
+            "zh-TW": "在 LAX 與朋友會合",
+            "en": "Meet our friend at LAX"
           },
           "detail": {
-            "zh-CN": "Turo 已预订，10:00 在 Thousand Oaks 的 Janss Mall 取车；15:27 航班抵达后计划由朋友接机。须先核实 Turo 主预订人及驾驶人授权。",
-            "zh-TW": "Turo 已預訂，10:00 在 Thousand Oaks 的 Janss Mall 取車；15:27 航班抵達後計劃由朋友接機。須先核實 Turo 主預訂人及駕駛人授權。",
-            "en": "Turo rental booked. Vehicle pickup is at Janss Mall in Thousand Oaks at 10 AM; friend plans LAX pickup after 3:27 PM landing. Verify primary-guest handoff and approved drivers."
+            "zh-CN": "取到行李后联系朋友，确认上车位置。车辆交接在 Thousand Oaks。",
+            "zh-TW": "領到行李後聯絡朋友，確認上車位置。車輛交接在 Thousand Oaks。",
+            "en": "Collect bags and confirm where to meet. The rental handoff is in Thousand Oaks."
           },
-          "iso": "2026-12-24T16:30:00-08:00",
           "place": "Los Angeles International Airport"
         },
         {
+          "iso": "2026-12-24T18:00:00-08:00",
           "time": {
             "zh-CN": "傍晚",
             "zh-TW": "傍晚",
             "en": "Evening"
           },
           "title": {
-            "zh-CN": "LAX → Courtyard Thousand Oaks",
-            "zh-TW": "LAX → Courtyard Thousand Oaks",
-            "en": "LAX → Courtyard Thousand Oaks"
+            "zh-CN": "入住 Courtyard",
+            "zh-TW": "入住 Courtyard",
+            "en": "Check in at Courtyard"
           },
           "detail": {
-            "zh-CN": "已订 12/24–12/28，4晚，2 King Beds + Sofa Bed。",
-            "zh-TW": "已訂 12/24–12/28，4晚，2 King Beds + Sofa Bed。",
-            "en": "Confirmed Dec 24–28, 4 nights, 2 King Beds + Sofa Bed."
+            "zh-CN": "前往 1710 Newbury Road，在这里住 4 晚。",
+            "zh-TW": "前往 1710 Newbury Road，在這裡住 4 晚。",
+            "en": "Head to 1710 Newbury Road for the first four nights."
           },
-          "iso": "2026-12-24T18:00:00-08:00",
-          "place": "1710 Newbury Road, Thousand Oaks, CA 91320, USA"
+          "place": "1710 Newbury Road, Thousand Oaks, CA 91320, USA",
+          "bookingId": "hotel-thousand-oaks-1",
+          "flex": true
         }
-      ]
+      ],
+      "stayId": "hotel-thousand-oaks-1"
     },
     {
       "date": "12/25–12/27",
-      "map": "Thousand Oaks",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-27",
       "title": {
         "zh-CN": "Thousand Oaks / Westlake Village",
         "zh-TW": "Thousand Oaks / Westlake Village",
         "en": "Thousand Oaks / Westlake Village"
       },
       "sub": {
-        "zh-CN": "入住 Courtyard Thousand Oaks，朋友探访及家庭活动。",
-        "zh-TW": "入住 Courtyard Thousand Oaks，朋友探訪及家庭活動。",
-        "en": "Stay at Courtyard Thousand Oaks; friends and family activities."
+        "zh-CN": "圣诞假期，连住 Courtyard。",
+        "zh-TW": "聖誕假期，續住 Courtyard。",
+        "en": "Christmas with friends. Stay at Courtyard."
       },
       "events": [
         {
+          "iso": "2026-12-25T10:00:00-08:00",
           "time": {
             "zh-CN": "灵活",
             "zh-TW": "彈性",
             "en": "Flexible"
           },
           "title": {
-            "zh-CN": "朋友探访 / LA 周边活动",
-            "zh-TW": "朋友探訪 / LA 周邊活動",
-            "en": "Friends / LA-area plans"
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
           },
           "detail": {
-            "zh-CN": "以家庭节奏为主，酒店保持不变。",
-            "zh-TW": "以家庭節奏為主，飯店保持不變。",
-            "en": "Keep the same hotel and plan around the family's pace."
+            "zh-CN": "这三天留给朋友和家人，外出时间按孩子的作息调整。",
+            "zh-TW": "這三天留給朋友和家人，外出時間按孩子的作息調整。",
+            "en": "Keep these three days flexible for family visits and breaks."
           },
-          "iso": "2026-12-25T10:00:00-08:00",
-          "place": "Thousand Oaks, CA"
+          "place": "Thousand Oaks, CA",
+          "flex": true
         }
-      ]
+      ],
+      "stayId": "hotel-thousand-oaks-1"
     },
     {
       "date": "12/28",
-      "map": "San Jose",
+      "startDate": "2026-12-28",
+      "endDate": "2026-12-28",
       "title": {
-        "zh-CN": "Thousand Oaks → San Jose",
-        "zh-TW": "Thousand Oaks → San Jose",
-        "en": "Thousand Oaks → San Jose"
+        "zh-CN": "Thousand Oaks → Cupertino",
+        "zh-TW": "Thousand Oaks → Cupertino",
+        "en": "Thousand Oaks → Cupertino"
       },
       "sub": {
-        "zh-CN": "退房后自驾北上 San Jose，入住 2 晚。",
-        "zh-TW": "退房後自駕北上 San Jose，入住 2 晚。",
-        "en": "Check out and drive north to San Jose for a 2-night stay."
+        "zh-CN": "自驾北上，湾区住 2 晚。",
+        "zh-TW": "自駕北上，灣區住 2 晚。",
+        "en": "Drive north for two nights in the Bay Area."
       },
       "events": [
         {
+          "iso": "2026-12-28T09:30:00-08:00",
           "time": {
             "zh-CN": "上午",
             "zh-TW": "上午",
             "en": "Morning"
           },
           "title": {
-            "zh-CN": "Thousand Oaks → San Jose",
-            "zh-TW": "Thousand Oaks → San Jose",
-            "en": "Thousand Oaks → San Jose"
+            "zh-CN": "退房，开往 Cupertino",
+            "zh-TW": "退房，開往 Cupertino",
+            "en": "Check out and drive to Cupertino"
           },
           "detail": {
-            "zh-CN": "当天完成公路行程；实际出发时间可按探访安排和交通调整。",
-            "zh-TW": "當天完成公路行程；實際出發時間可按探訪安排和交通調整。",
-            "en": "Road-trip day; departure time can flex around visits and traffic."
+            "zh-CN": "中午 12:00 前退房，出发前确认电量和沿途休息点。",
+            "zh-TW": "中午 12:00 前退房，出發前確認電量和沿途休息點。",
+            "en": "Check out by noon. Check the battery and choose breaks along the drive."
           },
-          "iso": "2026-12-28T09:30:00-08:00",
-          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA"
+          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA",
+          "flex": true
         },
         {
-          "time": {
-            "zh-CN": "下午",
-            "zh-TW": "下午",
-            "en": "Afternoon"
-          },
+          "iso": "2026-12-28T15:00:00-08:00",
+          "time": "15:00",
           "title": {
-            "zh-CN": "入住 Aloft Cupertino",
-            "zh-TW": "入住 Aloft Cupertino",
-            "en": "Check in at Aloft Cupertino"
+            "zh-CN": "可入住 Aloft",
+            "zh-TW": "可入住 Aloft",
+            "en": "Aloft check-in opens"
           },
           "detail": {
-            "zh-CN": "已订两间 King 客房，12/28–12/30，2晚；免费停车。",
-            "zh-TW": "已訂兩間 King 客房，12/28–12/30，2晚；免費停車。",
-            "en": "Two confirmed King rooms, Dec 28–30, 2 nights; free parking."
+            "zh-CN": "2 间独立客房，每间 1 张 King 床。",
+            "zh-TW": "2 間獨立客房，每間 1 張 King 床。",
+            "en": "Two separate rooms, each with one king bed."
           },
-          "iso": "2026-12-28T16:00:00-08:00",
-          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA"
+          "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA",
+          "bookingId": "hotel-san-jose"
         }
-      ]
+      ],
+      "stayId": "hotel-san-jose"
     },
     {
       "date": "12/29",
-      "map": "San Jose",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
       "title": {
         "zh-CN": "San Jose",
         "zh-TW": "San Jose",
         "en": "San Jose"
       },
       "sub": {
-        "zh-CN": "完整一天留在 San Jose。",
-        "zh-TW": "完整一天留在 San Jose。",
-        "en": "One full day in San Jose."
+        "zh-CN": "全天探友，晚上回 Cupertino。",
+        "zh-TW": "全天探友，晚上回 Cupertino。",
+        "en": "A full day in San Jose, then back to Cupertino."
       },
       "events": [
         {
-          "time": {
-            "zh-CN": "全天",
-            "zh-TW": "全天",
-            "en": "All day"
-          },
-          "title": {
-            "zh-CN": "San Jose 行程",
-            "zh-TW": "San Jose 行程",
-            "en": "San Jose day"
-          },
-          "detail": {
-            "zh-CN": "朋友探访和家庭活动为主。",
-            "zh-TW": "朋友探訪和家庭活動為主。",
-            "en": "Friends and family activities."
-          },
           "iso": "2026-12-29T10:00:00-08:00",
-          "place": "San Jose, CA"
-        }
-      ]
-    },
-    {
-      "date": "12/30",
-      "map": "Thousand Oaks",
-      "title": {
-        "zh-CN": "San Jose → Thousand Oaks",
-        "zh-TW": "San Jose → Thousand Oaks",
-        "en": "San Jose → Thousand Oaks"
-      },
-      "sub": {
-        "zh-CN": "退房后南下，回到 Thousand Oaks / Westlake Village。",
-        "zh-TW": "退房後南下，回到 Thousand Oaks / Westlake Village。",
-        "en": "Check out and drive south back to Thousand Oaks / Westlake Village."
-      },
-      "events": [
-        {
-          "time": {
-            "zh-CN": "上午",
-            "zh-TW": "上午",
-            "en": "Morning"
-          },
-          "title": {
-            "zh-CN": "San Jose → Thousand Oaks",
-            "zh-TW": "San Jose → Thousand Oaks",
-            "en": "San Jose → Thousand Oaks"
-          },
-          "detail": {
-            "zh-CN": "返回朋友附近；第二段住宿 12/30–1/4，共 5 晚。",
-            "zh-TW": "返回朋友附近；第二段住宿 12/30–1/4，共 5 晚。",
-            "en": "Return near friends for the second stay, Dec 30–Jan 4, 5 nights."
-          },
-          "iso": "2026-12-30T09:30:00-08:00",
-          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA"
-        },
-        {
-          "time": {
-            "zh-CN": "下午",
-            "zh-TW": "下午",
-            "en": "Afternoon"
-          },
-          "title": {
-            "zh-CN": "入住 TownePlace Suites Thousand Oaks",
-            "zh-TW": "入住 TownePlace Suites Thousand Oaks",
-            "en": "Check in at TownePlace Suites Thousand Oaks"
-          },
-          "detail": {
-            "zh-CN": "已订两卧室套房，12/30–1/4，5晚；完整厨房及独立客厅。",
-            "zh-TW": "已訂兩臥室套房，12/30–1/4，5晚；完整廚房及獨立客廳。",
-            "en": "Confirmed two-bedroom suite, Dec 30–Jan 4, 5 nights; full kitchen and separate living room."
-          },
-          "iso": "2026-12-30T16:00:00-08:00",
-          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA"
-        }
-      ]
-    },
-    {
-      "date": "12/31–01/03",
-      "map": "Thousand Oaks",
-      "title": {
-        "zh-CN": "Thousand Oaks / Westlake Village",
-        "zh-TW": "Thousand Oaks / Westlake Village",
-        "en": "Thousand Oaks / Westlake Village"
-      },
-      "sub": {
-        "zh-CN": "入住 TownePlace Suites 两卧室套房，跨年及家庭活动。",
-        "zh-TW": "入住 TownePlace Suites 兩臥室套房，跨年及家庭活動。",
-        "en": "Stay in TownePlace Suites two-bedroom suite for New Year and family activities."
-      },
-      "events": [
-        {
           "time": {
             "zh-CN": "灵活",
             "zh-TW": "彈性",
             "en": "Flexible"
           },
           "title": {
-            "zh-CN": "朋友探访 / 家庭活动",
-            "zh-TW": "朋友探訪 / 家庭活動",
-            "en": "Friends / family plans"
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
           },
           "detail": {
-            "zh-CN": "不额外换酒店。",
-            "zh-TW": "不額外換飯店。",
-            "en": "No additional hotel change."
+            "zh-CN": "按当天安排在 San Jose 会面，晚上回 Aloft。",
+            "zh-TW": "按當天安排在 San Jose 會面，晚上回 Aloft。",
+            "en": "Meet in San Jose and return to Aloft in the evening."
           },
-          "iso": "2026-12-31T10:00:00-08:00",
-          "place": "Thousand Oaks, CA"
+          "place": "San Jose, CA",
+          "flex": true
         }
-      ]
+      ],
+      "stayId": "hotel-san-jose"
     },
     {
-      "date": "01/04",
-      "map": "LAX/LNS",
+      "date": "12/30",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
       "title": {
-        "zh-CN": "Thousand Oaks → LAX → ORD → LNS → Home",
-        "zh-TW": "Thousand Oaks → LAX → ORD → LNS → Home",
-        "en": "Thousand Oaks → LAX → ORD → LNS → Home"
+        "zh-CN": "Cupertino → Thousand Oaks",
+        "zh-TW": "Cupertino → Thousand Oaks",
+        "en": "Cupertino → Thousand Oaks"
       },
       "sub": {
-        "zh-CN": "朋友计划驾驶 Model X 送往 LAX，乘 United 返程；Turo 车辆当晚 20:00 于 Thousand Oaks 归还。",
-        "zh-TW": "朋友計劃駕駛 Model X 送往 LAX，搭乘 United 返程；Turo 車輛當晚 20:00 於 Thousand Oaks 歸還。",
-        "en": "Friend plans to drive the Model X to LAX for your United flight; Turo return is scheduled for 8 PM in Thousand Oaks."
+        "zh-CN": "自驾南下，入住两卧室套房。",
+        "zh-TW": "自駕南下，入住兩臥室套房。",
+        "en": "Drive south to the two-bedroom suite."
       },
       "events": [
         {
+          "iso": "2026-12-30T09:30:00-08:00",
+          "time": {
+            "zh-CN": "上午",
+            "zh-TW": "上午",
+            "en": "Morning"
+          },
+          "title": {
+            "zh-CN": "退房，开往 Thousand Oaks",
+            "zh-TW": "退房，開往 Thousand Oaks",
+            "en": "Check out and drive to Thousand Oaks"
+          },
+          "detail": {
+            "zh-CN": "中午 12:00 前退房，出发前确认电量和沿途休息点。",
+            "zh-TW": "中午 12:00 前退房，出發前確認電量和沿途休息點。",
+            "en": "Check out by noon. Check the battery and choose breaks along the drive."
+          },
+          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
+          "flex": true
+        },
+        {
+          "iso": "2026-12-30T15:00:00-08:00",
+          "time": "15:00",
+          "title": {
+            "zh-CN": "可入住 TownePlace Suites",
+            "zh-TW": "可入住 TownePlace Suites",
+            "en": "TownePlace Suites check-in opens"
+          },
+          "detail": {
+            "zh-CN": "两卧室套房，配 King 床、Queen 床和沙发床，另有全套厨房和客厅。",
+            "zh-TW": "兩臥室套房，配 King 床、Queen 床和沙發床，另有全套廚房和客廳。",
+            "en": "Two-bedroom suite with a king, a queen, a sofa bed, a full kitchen and a living room."
+          },
+          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
+          "bookingId": "hotel-thousand-oaks-2"
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-2"
+    },
+    {
+      "date": "12/31–01/02",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-02",
+      "title": {
+        "zh-CN": "Thousand Oaks / Westlake Village",
+        "zh-TW": "Thousand Oaks / Westlake Village",
+        "en": "Thousand Oaks / Westlake Village"
+      },
+      "sub": {
+        "zh-CN": "跨年和家庭活动，连住 TownePlace Suites。",
+        "zh-TW": "跨年和家庭活動，續住 TownePlace Suites。",
+        "en": "New Year with friends. Stay at TownePlace Suites."
+      },
+      "events": [
+        {
+          "iso": "2026-12-31T10:00:00-08:00",
+          "time": {
+            "zh-CN": "灵活",
+            "zh-TW": "彈性",
+            "en": "Flexible"
+          },
+          "title": {
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
+          },
+          "detail": {
+            "zh-CN": "白天和朋友碰面，晚上可以回套房做饭。",
+            "zh-TW": "白天和朋友碰面，晚上可以回套房做飯。",
+            "en": "Spend time with friends and use the suite kitchen for dinner if convenient."
+          },
+          "place": "Thousand Oaks, CA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-2"
+    },
+    {
+      "date": "01/03",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "title": {
+        "zh-CN": "返程前一天",
+        "zh-TW": "回程前一天",
+        "en": "Before the flight home"
+      },
+      "sub": {
+        "zh-CN": "白天自由安排，晚上收好行李。",
+        "zh-TW": "白天自由安排，晚上收好行李。",
+        "en": "Keep the day flexible and pack in the evening."
+      },
+      "events": [
+        {
+          "iso": "2027-01-03T18:00:00-08:00",
+          "time": {
+            "zh-CN": "傍晚",
+            "zh-TW": "傍晚",
+            "en": "Evening"
+          },
+          "title": {
+            "zh-CN": "确认明早送机时间",
+            "zh-TW": "確認明早送機時間",
+            "en": "Confirm the morning ride"
+          },
+          "detail": {
+            "zh-CN": "UA1946 明早 08:15 从 LAX 起飞。和朋友确认出发时间，提前整理儿童用品。",
+            "zh-TW": "UA1946 明早 08:15 從 LAX 起飛。和朋友確認出發時間，提前整理兒童用品。",
+            "en": "UA1946 leaves LAX at 08:15 tomorrow. Confirm the ride and pack the children’s essentials."
+          },
+          "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-2"
+    },
+    {
+      "date": "01/04",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-04",
+      "title": {
+        "zh-CN": "从洛杉矶回家",
+        "zh-TW": "從洛杉磯回家",
+        "en": "Fly home from Los Angeles"
+      },
+      "sub": {
+        "zh-CN": "早班机经芝加哥，19:56 ET 抵达 Lancaster。",
+        "zh-TW": "早班機經芝加哥，19:56 ET 抵達 Lancaster。",
+        "en": "Connect in Chicago, arriving in Lancaster at 19:56 ET."
+      },
+      "events": [
+        {
+          "iso": "2027-01-04T04:45:00-08:00",
           "time": {
             "zh-CN": "约 04:45",
             "zh-TW": "約 04:45",
-            "en": "~4:45 AM"
+            "en": "~04:45"
           },
           "title": {
-            "zh-CN": "Thousand Oaks → LAX",
-            "zh-TW": "Thousand Oaks → LAX",
-            "en": "Thousand Oaks → LAX"
+            "zh-CN": "退房，出发去 LAX",
+            "zh-TW": "退房，出發去 LAX",
+            "en": "Check out and leave for LAX"
           },
           "detail": {
-            "zh-CN": "计划由朋友开已预订的 Model X 送机，不需在 LAX 还车；租车订单规定 20:00 在 Thousand Oaks 归还。04:45 仅为暂定出发时间。",
-            "zh-TW": "計劃由朋友開已預訂的 Model X 送機，不需在 LAX 還車；租車訂單規定 20:00 在 Thousand Oaks 歸還。04:45 僅為暫定出發時間。",
-            "en": "Friend plans to drive you in the booked Model X; no LAX rental return. Turo return is at 8 PM in Thousand Oaks. 4:45 AM is a tentative departure time."
+            "zh-CN": "朋友计划送机，出发时间暂定。租车当晚 20:00 PT 在 Thousand Oaks 归还。",
+            "zh-TW": "朋友計畫送機，出發時間暫定。租車當晚 20:00 PT 在 Thousand Oaks 歸還。",
+            "en": "Tentative departure with a friend. The rental is due back in Thousand Oaks at 20:00 PT."
           },
-          "iso": "2027-01-04T04:45:00-08:00",
-          "place": "Los Angeles International Airport"
+          "place": "Los Angeles International Airport",
+          "flex": true
         },
         {
+          "iso": "2027-01-04T08:15:00-08:00",
           "time": "08:15",
           "title": {
             "zh-CN": "UA1946 · LAX → ORD",
@@ -851,14 +903,15 @@
             "en": "UA1946 · LAX → ORD"
           },
           "detail": {
-            "zh-CN": "08:15 起飞，14:39 抵达；ORD 转机 2 小时 11 分。",
-            "zh-TW": "08:15 起飛，14:39 抵達；ORD 轉機 2 小時 11 分。",
-            "en": "Departs 8:15 AM, arrives 2:39 PM; 2h 11m connection at ORD."
+            "zh-CN": "14:39 CT 抵达芝加哥，转机 2 小时 11 分。",
+            "zh-TW": "14:39 CT 抵達芝加哥，轉機 2 小時 11 分。",
+            "en": "Arrive in Chicago at 14:39 CT with 2 h 11 min to connect."
           },
-          "iso": "2027-01-04T08:15:00-08:00",
-          "place": "Los Angeles International Airport"
+          "place": "",
+          "bookingId": "flight-return-1"
         },
         {
+          "iso": "2027-01-04T16:50:00-06:00",
           "time": "16:50",
           "title": {
             "zh-CN": "UA6060 · ORD → LNS",
@@ -866,35 +919,86 @@
             "en": "UA6060 · ORD → LNS"
           },
           "detail": {
-            "zh-CN": "16:50 起飞，19:56 抵达 LNS。",
-            "zh-TW": "16:50 起飛，19:56 抵達 LNS。",
-            "en": "Departs 4:50 PM, arrives LNS at 7:56 PM."
+            "zh-CN": "19:56 ET 抵达 Lancaster。",
+            "zh-TW": "19:56 ET 抵達 Lancaster。",
+            "en": "Arrive in Lancaster at 19:56 ET."
           },
-          "iso": "2027-01-04T16:50:00-06:00",
-          "place": "Chicago O'Hare International Airport"
+          "place": "",
+          "bookingId": "flight-return-2"
         },
         {
+          "iso": "2027-01-04T19:56:00-05:00",
           "time": {
             "zh-CN": "抵达后",
             "zh-TW": "抵達後",
-            "en": "After arrival"
+            "en": "On arrival"
           },
           "title": {
-            "zh-CN": "LNS → Home",
-            "zh-TW": "LNS → Home",
-            "en": "LNS → Home"
+            "zh-CN": "LNS → Downingtown",
+            "zh-TW": "LNS → Downingtown",
+            "en": "LNS → Downingtown"
           },
           "detail": {
-            "zh-CN": "取自家车后开回 Downingtown。",
-            "zh-TW": "取自家車後開回 Downingtown。",
-            "en": "Pick up the family car and drive home to Downingtown."
+            "zh-CN": "取行李和自家车，开车回家。",
+            "zh-TW": "領行李和自家車，開車回家。",
+            "en": "Collect bags and the family car for the drive home."
           },
-          "iso": "2027-01-04T20:20:00-05:00",
           "place": "Downingtown, PA"
         }
-      ]
+      ],
+      "stayId": null
     }
   ],
-  "checklist": [],
-  "airportOptions": []
+  "checklist": [
+    {
+      "id": "passengers",
+      "title": {
+        "zh-CN": "核对四位旅客的乘机信息和儿童登机安排",
+        "zh-TW": "核對四位旅客的乘機資訊和兒童登機安排",
+        "en": "Check all four travelers’ flight details and arrangements for the children"
+      }
+    },
+    {
+      "id": "driver",
+      "title": {
+        "zh-CN": "与朋友确认 Turo 取还车分工和驾驶人授权",
+        "zh-TW": "與朋友確認 Turo 取還車分工和駕駛人授權",
+        "en": "Confirm Turo handoffs and approved drivers with our friend"
+      }
+    },
+    {
+      "id": "seats",
+      "title": {
+        "zh-CN": "确认两位孩子的安全座椅和行李空间",
+        "zh-TW": "確認兩位孩子的安全座椅和行李空間",
+        "en": "Check both child seats and luggage space"
+      }
+    },
+    {
+      "id": "pickup",
+      "title": {
+        "zh-CN": "约好 LAX 接机地点，落地后再联系",
+        "zh-TW": "約好 LAX 接機地點，落地後再聯絡",
+        "en": "Agree on a meeting point at LAX and call after landing"
+      }
+    },
+    {
+      "id": "road",
+      "title": {
+        "zh-CN": "长途自驾前查看电量、充电站和休息点",
+        "zh-TW": "長途自駕前查看電量、充電站和休息點",
+        "en": "Check the battery, charging stops and breaks before each long drive"
+      }
+    },
+    {
+      "id": "return",
+      "title": {
+        "zh-CN": "1 月 3 日确认次日送机时间，收好行李",
+        "zh-TW": "1 月 3 日確認隔天送機時間，收好行李",
+        "en": "On Jan 3, pack and confirm the early ride to LAX"
+      }
+    }
+  ],
+  "airportOptions": [],
+  "publicView": "itinerary-v1"
 }
