@@ -1,6 +1,6 @@
 importScripts('./plan-data-v1.js?v=43');
 const PREFIX='family-travel-os-';
-const CACHE=PREFIX+'v43';
+const CACHE=PREFIX+'v44';
 const DATA='./trip-data.json?v=43';
 const ASSETS=['./index.html','./styles-v1.css?v=43','./palette-v1.css?v=43',
   './manifest.webmanifest','./christmas-icon.svg','./plan-data-v1.js?v=43',
