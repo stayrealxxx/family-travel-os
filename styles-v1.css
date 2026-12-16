@@ -203,6 +203,108 @@ details[open]>summary>.ic{transform:rotate(180deg)}
   .route-map-hint{font-size:.8125rem}
   .route-map-legend{gap:6px 13px}
 }
+/* Supercharger layer and family breaks */
+.route-map-card{--charge:#b02e49;--charge-tint:rgba(190,56,85,.075);--charge-pin:#bd2948}
+[data-theme="dark"] .route-map-card{--charge:#ff9bae;--charge-tint:rgba(246,112,141,.095)}
+.route-map-tools,.charge-toggle,.charge-head,.charge-head h3,.charge-status,.charge-name,.charge-extra summary,.charge-extra summary>span,.charge-actions,.charge-actions a,.charge-pophead{display:flex;align-items:center;gap:8px}
+.route-map-tools{gap:18px}
+.route-map-tools:has([hidden]+[hidden]){display:none}
+.charge-bolt{width:17px;height:17px;flex:none;display:block}
+.charge-toggle{min-height:40px;padding:6px 11px 6px 8px;color:var(--charge);background:var(--charge-tint);border-radius:12px;font-size:.875rem;font-weight:680;gap:5px;white-space:nowrap}
+.charge-toggle b{font-size:.78rem;min-width:18px;background:var(--solid);border-radius:6px;padding:1px 4px}
+.charge-toggle[aria-pressed=true]{background:var(--charge-pin);color:white}
+.charge-toggle[aria-pressed=true] b{background:#fff3}
+.charge-toggle[aria-pressed=false]{background:var(--well);color:var(--muted)}
+.charge-toggle:hover{box-shadow:0 0 0 1px currentColor}
+.route-caption.bay-end{top:88%;left:auto;right:88%;transform:none}
+.route-map .charge-group,.charge-marker,.charge-dot{display:grid;place-items:center}
+.route-map .charge-group{grid-template-columns:auto auto;justify-content:center;color:white;background:var(--charge-pin);font:750 13px var(--ui);border:2px solid white;border-radius:15px;box-shadow:0 2px 6px #122b4355}
+.charge-marker{font:700 12px/1.25 var(--ui);color:var(--charge-pin)}
+.charge-dot{color:var(--charge-pin);background:#fff;border:1.5px solid currentColor;border-radius:50%;width:19px;height:19px;flex:none}
+.charge-dot .charge-bolt{width:14px;height:14px}
+.charge-dot.primary{color:white;border-color:white;background:var(--charge-pin);width:22px;height:22px}
+.charge-dot.primary .charge-bolt{width:16px;height:16px}
+.charge-marker .charge-dot,.charge-label{box-shadow:0 1px 4px #19274952}
+.charge-marker .charge-dot{border-width:2px}
+.charge-marker .charge-dot.primary{width:24px;height:24px}
+.charge-marker:focus-visible .charge-dot,.charge-marker:hover .charge-dot{outline:3px solid #f9a4b5}
+.charge-label{position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%);color:#93243e;background:white;border-radius:7px;padding:3px 6px}
+.charge-label.left{right:calc(100% + 1px)}
+.charge-label.right{left:calc(100% + 1px)}
+.charge-bubble .leaflet-popup-content{margin:13px 15px 9px}
+.charge-popup{font:400 .84rem/1.4 var(--ui)}
+.charge-pophead{color:var(--charge);font-weight:650;margin:0 18px 6px 0;gap:5px}
+.charge-popup b,.charge-popup small,.charge-popup strong{display:block}
+.charge-popup b{font-size:.96rem}
+.charge-popup small{font-size:.79rem;line-height:1.32;margin-top:2px}
+.charge-popup strong{margin-top:6px;font-size:.8125rem}
+.charge-bubble .charge-popup p{margin:4px 0 5px}
+.charge-actions{border-top:1px solid var(--line);justify-content:space-between}
+.route-map .charge-actions a,.charge-popup button{color:var(--accent);font-weight:680;min-height:35px}
+.route-map .charge-bubble a.leaflet-popup-close-button{color:var(--muted);font-size:20px;width:30px;height:30px;line-height:30px}
+.route-map .charge-bubble a.leaflet-popup-close-button:hover{color:var(--text)}
+.charge-actions a{gap:5px}
+.charge-actions a .ic{height:16px;width:16px}
+.charge-popup button{width:100%;background:var(--tint);border-radius:8px}
+.charge-panel{margin:13px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.charge-head,.charge-extra summary{justify-content:space-between}
+.charge-head{flex-wrap:wrap}
+.charge-head h3{font-size:1rem;gap:5px}
+.charge-head h3 .charge-bolt{color:var(--charge);width:19px;height:19px}
+.charge-head small,.charge-status small,.charge-note,.charge-reason{font-size:.8125rem;color:var(--muted)}
+.charge-days{display:flex;gap:3px;background:var(--well);padding:3px;border-radius:13px}
+.charge-days button{padding:6px 12px;border-radius:10px;color:var(--muted);font-size:.875rem;min-height:38px;font-weight:650}
+.charge-days button[aria-pressed=true]{background:var(--solid);box-shadow:0 1px 5px #2a496116;color:var(--accent)}
+.charge-status{font-size:.875rem;flex-wrap:wrap;gap:2px 12px;margin:10px 0 7px}
+.charge-status b,.charge-name strong{color:var(--charge)}
+.charge-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.charge-row{display:flex;align-items:center;border-radius:13px;background:var(--charge-tint);border:1px solid transparent}
+.charge-row:hover{border-color:var(--charge)}
+.charge-spot{flex:1;text-align:left;padding:12px;min-width:0}
+.charge-name{font-size:.95rem;flex-wrap:wrap;gap:3px 7px}
+.charge-name strong{font-size:.8125rem;margin-left:auto;white-space:nowrap}
+.charge-reason{display:block;line-height:1.45;margin:6px 0 0 29px}
+.charge-row a{display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;min-height:48px;min-width:50px;gap:3px;font-weight:650;font-size:.8125rem;padding:0 10px;border-left:1px solid var(--line)}
+.charge-row a .ic{width:19px;height:19px}
+.charge-extra summary{min-height:46px;color:var(--muted);font-size:.875rem;font-weight:670;padding:0 5px}
+.charge-extra .charge-row{background:var(--tint)}
+.charge-extra .charge-name strong{color:var(--accent)}
+.charge-extra[open]{margin-bottom:10px}
+.charge-extra .charge-spot{padding-block:10px}
+.charge-extra .charge-reason{margin-left:26px}
+@media(max-width:940px){
+  .route-map-tools{flex:1;justify-content:space-between;min-width:min(100%,355px)}
+  .route-map-view{width:100%}
+}
+@media(max-width:850px){
+  .route-map-tools{width:100%;margin-top:6px;gap:5px}
+  .route-map-tools #routeMapGoogle{margin-bottom:0}
+  .charge-cards{grid-template-columns:1fr}
+  .charge-spot{padding:10px}
+  .charge-reason,.charge-extra .charge-reason{margin-left:0}
+  .charge-row a{min-width:44px;padding-inline:6px}
+}
+@media(max-width:525px){
+  .route-map-tools #routeMapGoogle span{display:none}
+  .route-map-tools #routeMapGoogle{font-size:.8125rem;gap:4px}
+  .charge-toggle{font-size:.8125rem;gap:3px;padding-inline:7px}
+  .charge-days{width:100%}
+  .charge-days button{flex:1;padding-inline:3px}
+  .charge-head>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;width:100%}
+  .charge-head h3{font-size:.9375rem}
+  .charge-head small,.charge-status small{font-size:.775rem}
+  .charge-name{font-size:.89rem;gap:4px}
+  .charge-name strong,.charge-row a{font-size:.78rem}
+  html:lang(en) .charge-row a{font-size:.7rem}
+  .charge-label{font-size:11px;padding:3px 5px}
+}
+@media(max-width:365px){
+  .charge-spot{padding:9px 7px}
+  .charge-name strong{margin-left:0}
+  .charge-toggle{font-size:.765rem}
+  .charge-popup{font-size:.8rem}
+  .charge-name{font-size:.83rem}
+}
 .todo{min-height:60px;gap:13px;display:flex;align-items:center;cursor:pointer;padding:13px 0}
 .todo input{accent-color:var(--accent);width:21px;height:21px;flex:none;margin:0}
 .todo input:checked+span{color:var(--muted);text-decoration:line-through}

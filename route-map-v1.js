@@ -1,10 +1,11 @@
 (()=>{
 'use strict';
-const VERSION='2.0.1';
+const VERSION='2.1.0';
 const $=id=>document.getElementById(id);
 const roads=window.TravelRoads;
 const icon=k=>window.TravelOS.icon(k);
-let mode='full',selected=null,map=null,layer=null,pins=null,resizeTimer;
+let mode=new URLSearchParams(location.search).get('view')==='charging'?'california':'full';
+let selected=null,map=null,layer=null,pins=null,resizeTimer;
 let loadStarted=false,visible=false,failed=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const lang=()=>window.TravelOS?.getLang?.()||'zh-CN';
@@ -85,6 +86,9 @@ function legDate(leg){
   if(stay)return date(stay.checkIn);
   return date(bookingById(leg.fromBookingId)?.checkOut||(leg.from==='home'?data().trip.start:data().trip.end));
 }
+const charging=window.TravelCharging?.create({
+  roads,lang,esc,icon,fit,legDate,allLegs:()=>data().trip.map.legs,getMap:()=>map
+});
 function legDetails(leg){
   if(isFlight(leg)){
     const b=bookFlight(leg);
@@ -118,7 +122,9 @@ function updateText(){
   const g=$('routeMapGoogle');
   g.hidden=flight||!!(active&&isFlight(active));
   g.href=active&&!isFlight(active)?dirUrl(active.from,active.to,active.fromBookingId,active.toBookingId):fullCaliforniaUrl();
-  g.innerHTML=icon('map')+'Google Maps · '+t(active?'nav':'openFull');
+  g.innerHTML=icon('map')+'Google Maps<span> · '+t(active?'nav':'openFull')+'</span>';
+  g.setAttribute('aria-label','Google Maps · '+t(active?'nav':'openFull'));
+  charging?.render(mode,selected);
   const drive=$('routeLegendDrive'),air=$('routeLegendFlight');
   drive.textContent=t('drive');
   air.textContent=t('flight');
@@ -207,7 +213,8 @@ function direction(points){
   }
   const total=lengths.at(-1);
   const at=f=>lengths.findIndex(d=>d>=total*f);
-  const i=at(.5),a=map.project(points[at(.46)],8),b=map.project(points[at(.54)],8);
+  const f=selected==='to-sj' ? .275 : selected==='sj-to' ? .425 : .5;
+  const i=at(f),a=map.project(points[at(f-.04)],8),b=map.project(points[at(f+.04)],8);
   const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
   const html=`<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${angle}deg)"><path d="M3,4 L22,12 L3,20 L7,12 Z" stroke="white" stroke-linejoin="round" stroke-width="2" fill="#007c89"/></svg>`;
   L.marker(points[i],{interactive:false,keyboard:false,zIndexOffset:60,
@@ -233,13 +240,14 @@ function markStops(routes){
     const ride=leg&&!isFlight(leg)&&(leg.from==='lax'||leg.to==='lax');
     let side='above';
     if(id==='lax'||id==='lns'&&airport)side='below';
-    if(id==='to'&&!ride)side='before';
+    if(id==='to'&&!ride)side='bay-end';
     const html=`<span class="route-dot ${airport?'air':''}"></span><span class="route-caption ${side}">${esc(p.short)}</span>`;
     const marker=L.marker(pos,{icon:L.divIcon({className:'route-stop',iconSize:[22,22],html}),
       title:p.name,alt:p.short,riseOnHover:true,zIndexOffset:100}).addTo(pins);
     marker.getElement()?.setAttribute('aria-label',p.name);
     marker.bindPopup(popupHtml(p,booking),{offset:[0,-8],maxWidth:230});
   }
+  charging?.addPins(map,pins);
 }
 let drawn=[];
 function frame(){
@@ -254,7 +262,7 @@ function frame(){
 }
 function draw(reframe=true){
   if(!map)return;
-  map.closePopup();
+  if(reframe)map.closePopup();
   layer.clearLayers();
   drawn=paths();
   if(reframe)frame();
@@ -361,7 +369,11 @@ function boot(){
   window.addEventListener('travel:language',render);
   window.addEventListener('resize',()=>{
     clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(()=>{if(map){map.invalidateSize({pan:false});frame()}},160);
+    resizeTimer=setTimeout(()=>{
+      if(!map)return;
+      map.invalidateSize({pan:false});
+      if(!charging?.fitPopup())frame();
+    },160);
   });
 }
 window.TravelRouteMap={version:VERSION,render,fit,fullCaliforniaUrl};
