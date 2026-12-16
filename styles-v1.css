@@ -145,20 +145,64 @@ details[open]>summary>.ic{transform:rotate(180deg)}
 .overnight{margin-left:142px;text-align:left}
 .route-map-card{padding:18px}
 .route-map-toolbar{flex-wrap:wrap}
-.route-map{height:390px;position:relative;isolation:isolate;margin-top:14px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--well);z-index:0}
+.route-map-view{display:grid;grid-template-columns:auto 1fr 1fr 1fr}
+.route-map-view button{min-width:0}
+.route-map{height:clamp(365px,45vh,500px);position:relative;isolation:isolate;margin-top:12px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--well);z-index:0}
 .route-map .leaflet-popup-content-wrapper,.route-map .leaflet-popup-tip{background:var(--solid);color:var(--text)}
+.route-map .leaflet-control-attribution{font-size:10px;max-width:100%;white-space:normal;text-align:right}
+.route-map .leaflet-bottom.leaflet-right{max-width:calc(100% - 53px)}
 .route-popup{font:1rem/1.4 var(--ui)}
 .route-popup a{display:block;font-size:.9375rem;margin-top:6px;color:var(--accent)}
-.route-map-legend{gap:16px;font-size:.875rem;margin:12px 0 4px}
+.route-plane,.route-plane span{display:grid;place-items:center}
+.route-plane{background:#fff;color:#514eb1;border-radius:50%;box-shadow:0 1px 5px #2029584a}
+.route-plane .ic{width:19px;height:19px;stroke-width:1;fill:currentColor}
+.route-pointer svg{display:block;filter:drop-shadow(0 1px 2px #14395277)}
+.route-dot{position:absolute;inset:3px;background:#007c89;border:3px solid white;border-radius:50%;box-shadow:0 1px 6px #16314860}
+.route-dot.air{background:#5651bb}
+.route-caption{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#12334c;font:700 12px/1.3 var(--ui);padding:3px 7px;border-radius:7px;white-space:nowrap;box-shadow:0 1px 5px #15324a38}
+.route-caption.above{bottom:100%}
+.route-caption.below{top:100%}
+.route-caption.before{left:auto;right:100%;top:0;transform:none}
+.route-map-legend{gap:16px;font-size:.875rem;margin:10px 0 3px;min-height:30px;flex-wrap:wrap}
 .route-map-legend span{gap:8px}
-.route-line{width:24px;border-top:4px solid #4da8b8;border-radius:6px}
-.route-line.flight{border-top:3px dashed #7476e8}
-.route-map-hint,.route-map-fallback,.route-nav-btn small{color:var(--muted);font-size:.875rem}
-.route-drive-links{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-.route-nav-btn{display:flex;gap:9px;align-items:center;padding:10px 12px;min-height:48px;background:var(--tint);border-radius:12px;font-size:.9375rem}
-.route-nav-btn small{margin-left:auto}
+.route-line{width:24px;border-top:4px solid #007c89;border-radius:6px}
+.route-line.flight{border-top:3px dashed #5651bb}
+[data-theme="dark"] .route-line{border-color:var(--accent)}
+[data-theme="dark"] .route-line.flight{border-color:var(--indigo)}
+#routeMapReset{color:var(--accent);font-weight:650;margin-left:auto;min-height:34px}
+.route-map-hint,.route-map-fallback{color:var(--muted);font-size:.875rem}
+.route-drive-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.route-leg{display:flex;align-items:center;background:var(--tint);border:1.5px solid transparent;border-radius:14px;color:var(--accent);min-width:0}
+.route-leg.air{color:var(--indigo);background:var(--lavender)}
+.route-leg.active{border-color:currentColor;background:var(--solid)}
+.route-leg:hover{border-color:currentColor}
+.route-focus{border-radius:12px;display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:70px;padding:11px;text-align:left}
+.route-when,.route-directions{display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0;gap:3px;font-size:.8125rem;font-weight:680}
+.route-when .ic,.route-directions .ic{width:19px;height:19px}
+.route-desc{font-size:.9375rem;color:var(--text);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.route-desc small{display:block;font-size:.8125rem;margin-top:4px}
+.route-directions{min-height:48px;min-width:50px;border-left:1px solid var(--line);padding:0 10px}
 .route-map-fallback{display:grid;place-items:center;height:100%;padding:12px}
 .route-map.fallback{height:auto;min-height:105px}
+@media(max-width:850px){
+  .route-map-view{width:100%}
+  .route-drive-links{grid-template-columns:1fr}
+  .route-map-toolbar{gap:2px}
+  #routeMapGoogle{margin-bottom:-10px}
+  .route-map-view button{padding:6px;min-height:40px}
+}
+@media(max-width:690px){
+  .segments.route-map-view{grid-template-columns:.75fr 1.25fr 1.25fr 1.25fr;gap:0}
+  .segments.route-map-view button{font-size:clamp(.77rem,3.5vw,.9rem);padding-inline:2px}
+  html:lang(en) .segments.route-map-view{grid-template-columns:.6fr 1fr 1.18fr 1fr}
+  .route-focus{gap:8px;padding:10px 8px}
+  .route-desc{font-size:.875rem}
+  .route-desc small{font-size:.78125rem}
+  .route-directions{min-width:44px;padding-inline:6px}
+  html:lang(en) .route-directions{font-size:.7rem}
+  .route-map-hint{font-size:.8125rem}
+  .route-map-legend{gap:6px 13px}
+}
 .todo{min-height:60px;gap:13px;display:flex;align-items:center;cursor:pointer;padding:13px 0}
 .todo input{accent-color:var(--accent);width:21px;height:21px;flex:none;margin:0}
 .todo input:checked+span{color:var(--muted);text-decoration:line-through}
@@ -201,7 +245,6 @@ footer{justify-content:center;flex-wrap:wrap;gap:6px 15px;padding:14px 0}
  .hotel-card p{margin:0 0 8px}
  .car-layout{grid-template-columns:1fr;gap:0}
  .car-dates{padding-bottom:14px;border-bottom:1px solid var(--line)}
- .route-nav-btn small{display:none}
 }
 @media(max-width:690px){
  html{scroll-padding-top:calc(72px + env(safe-area-inset-top))}
@@ -253,9 +296,7 @@ footer{justify-content:center;flex-wrap:wrap;gap:6px 15px;padding:14px 0}
  .event-time{grid-column:1;font-size:.875rem}
  .event-detail{font-size:.9375rem}
  .overnight{margin:0}
- .route-map-card{padding:13px}.route-map{height:310px}
- .route-map-toolbar{gap:4px}.route-map-view{width:100%}
- .route-drive-links{grid-template-columns:1fr}
+ .route-map-card{padding:13px}.route-map{height:clamp(300px,43svh,380px)}
  .bottom-nav{padding-inline:4px}.bottom-nav-inner{gap:0}
  .bottom-nav a{font-size:.8125rem;min-width:0}
  html:lang(en) .bottom-nav a{font-size:.75rem}

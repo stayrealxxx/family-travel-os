@@ -1,10 +1,10 @@
 importScripts('./plan-data-v1.js?v=43');
 const PREFIX='family-travel-os-';
-const CACHE=PREFIX+'v44';
+const CACHE=PREFIX+'v46';
 const DATA='./trip-data.json?v=43';
-const ASSETS=['./index.html','./styles-v1.css?v=43','./palette-v1.css?v=43',
+const ASSETS=['./index.html','./styles-v1.css?v=46','./palette-v1.css?v=43',
   './manifest.webmanifest','./christmas-icon.svg','./plan-data-v1.js?v=43',
-  './app-core-v3.js?v=43','./weather-v4.js?v=43','./route-map-v1.js?v=43'];
+  './app-core-v3.js?v=43','./weather-v4.js?v=43','./road-paths-v1.js?v=46','./route-map-v1.js?v=46'];
 const known=new Map(ASSETS.map(path=>[new URL(path,self.location).pathname,path]));
 async function publicPlan(response){
   if(!response.ok)throw Error('Trip unavailable');

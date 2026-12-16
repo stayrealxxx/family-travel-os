@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./christmas-icon.svg">
 <link rel="icon" type="image/svg+xml" href="./christmas-icon.svg">
-<link rel="stylesheet" href="./styles-v1.css?v=43">
+<link rel="stylesheet" href="./styles-v1.css?v=46">
 <link rel="stylesheet" href="./palette-v1.css?v=43">
 <title>Family Travel OS · West Coast Christmas 2026</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('travel.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
@@ -77,12 +77,18 @@
     <div class="section-head"><h2 id="journeyTitle"></h2><span class="hint" id="journeyHint"></span></div>
     <div class="card route-map-card">
       <div class="route-map-toolbar">
-        <div class="segments route-map-view"><button type="button" id="routeMapFull"></button><button type="button" id="routeMapCalifornia"></button></div>
+        <div class="segments route-map-view" role="group" aria-labelledby="journeyTitle">
+          <button type="button" data-view="full" id="routeMapFull"></button>
+          <button type="button" data-view="california" id="routeMapCalifornia"></button>
+          <button type="button" data-view="outbound" id="routeMapOutbound"></button>
+          <button type="button" data-view="inbound" id="routeMapInbound"></button>
+        </div>
         <a id="routeMapGoogle" class="action" target="_blank" rel="noreferrer"></a>
       </div>
       <div id="routeMap" class="route-map" role="region" aria-labelledby="journeyTitle"></div>
-      <div class="route-map-legend"><span><i class="route-line drive"></i><b id="routeLegendDrive"></b></span><span><i class="route-line flight"></i><b id="routeLegendFlight"></b></span></div>
-      <div class="route-map-hint" id="routeMapHint"></div><div class="route-drive-links" id="routeDriveLinks"></div>
+      <div class="route-map-legend"><span><i class="route-line drive"></i><b id="routeLegendDrive"></b></span><span><i class="route-line flight"></i><b id="routeLegendFlight"></b></span><button type="button" id="routeMapReset" hidden></button></div>
+      <div class="route-map-hint" id="routeMapHint" aria-live="polite"></div>
+      <div class="route-drive-links" id="routeDriveLinks"></div>
     </div>
   </section>
   <section class="section" id="checklist" aria-labelledby="checklistTitle">
@@ -102,6 +108,7 @@
 <script src="./plan-data-v1.js?v=43"></script>
 <script src="./app-core-v3.js?v=43"></script>
 <script src="./weather-v4.js?v=43"></script>
-<script src="./route-map-v1.js?v=43"></script>
+<script src="./road-paths-v1.js?v=46"></script>
+<script src="./route-map-v1.js?v=46"></script>
 </body>
 </html>
