@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const VERSION='2.0.0';
+const VERSION='2.0.1';
 const $=id=>document.getElementById(id);
 const roads=window.TravelRoads;
 const icon=k=>window.TravelOS.icon(k);
@@ -326,7 +326,7 @@ function render(){
   }
   if(!map){
     host.replaceChildren();
-    map=L.map(host,{scrollWheelZoom:false,zoomControl:false,zoomSnap:.1,zoomDelta:1,
+    map=L.map(host,{scrollWheelZoom:true,zoomControl:false,zoomSnap:.1,zoomDelta:1,
       minZoom:2,maxZoom:19,zoomAnimation:false,fadeAnimation:false});
     L.control.zoom({position:'bottomleft'}).addTo(map);
     map.attributionControl.setPrefix(false);
