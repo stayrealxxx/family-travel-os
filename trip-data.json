@@ -218,13 +218,13 @@
   },
   "sync": {
     "source": "Gmail → Google Apps Script → GitHub",
-    "lastChecked": "2026-12-22 10:50 EST",
+    "lastChecked": "2026-12-23 10:05 EST",
     "mode": "auto",
     "privacy": "public-safe-fields-only",
     "lastResult": "1 change · 0 review",
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
-    "lastWriteAt": "2026-12-22 10:50 EST",
+    "lastWriteAt": "2026-12-23 10:05 EST",
     "lastManualReviewDate": "2026-12-15"
   },
   "bookings": [
@@ -235,7 +235,7 @@
       "status": "BOOKED",
       "from": "LNS",
       "to": "ORD",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "depart": "待确认",
       "arrive": "待确认",
       "flightNumber": "UA6055",
@@ -260,7 +260,7 @@
       "source": {
         "provider": "United Airlines",
         "key": "91786fcc537b453af75de593e71bb9b092d8dbf33592429b0d3d89198208af57",
-        "syncedAt": "2026-12-22T15:50:49.385Z"
+        "syncedAt": "2026-12-23T15:05:50.508Z"
       }
     },
     {
