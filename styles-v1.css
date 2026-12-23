@@ -464,3 +464,13 @@ footer{justify-content:center;flex-wrap:wrap;gap:6px 15px;padding:14px 0}
   .flight-row>div>div{white-space:normal}
   .address{flex-wrap:wrap}
 }
+
+.trip-brief{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;margin:16px 0;border-inline-start:4px solid var(--accent)}
+.trip-brief>div:first-child{flex:1 1 22rem;min-width:0}
+.trip-brief b{color:var(--accent)}
+.trip-brief p{margin-top:4px;font-size:.94rem}
+.brief-links{display:flex;gap:8px;flex-wrap:wrap}
+.brief-links a{min-height:42px}
+.weather-grid{align-items:start}
+.weather-forecast{grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))}
+@media(max-width:500px){.trip-brief{padding:13px}.weather-forecast{grid-template-columns:repeat(2,minmax(0,1fr))}}

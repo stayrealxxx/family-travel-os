@@ -225,23 +225,22 @@
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
     "lastWriteAt": "2026-12-23 17:50 EST",
-    "lastManualReviewDate": "2026-12-15"
+    "lastManualReviewDate": "2026-12-23"
   },
   "bookings": [
     {
       "id": "flight-outbound-1",
       "type": "flight",
       "label": "Outbound segment 1",
-      "status": "BOOKED",
+      "status": "PAID",
       "from": "LNS",
       "to": "ORD",
-      "date": "2026-12-23",
-      "depart": "待确认",
-      "arrive": "待确认",
+      "date": "2026-12-24",
+      "depart": "09:47",
+      "arrive": "11:10",
       "flightNumber": "UA6055",
       "nonstop": true,
       "duration": "2h 23m",
-      "aircraft": "Bombardier CRJ200",
       "operator": "SkyWest DBA United Express",
       "connectionAfter": "1h 45m at ORD",
       "display": {
@@ -256,11 +255,21 @@
           "en": "Outbound"
         }
       },
-      "detail": "United Airlines · Gmail auto-sync",
+      "detail": "United Economy · United Express",
       "source": {
         "provider": "United Airlines",
         "key": "91786fcc537b453af75de593e71bb9b092d8dbf33592429b0d3d89198208af57",
         "syncedAt": "2026-12-23T15:05:50.508Z"
+      },
+      "checkedIn": true,
+      "reviewedSchedule": {
+        "date": "2026-12-24",
+        "depart": "09:47",
+        "arrive": "11:10",
+        "from": "LNS",
+        "to": "ORD",
+        "flightNumber": "UA6055",
+        "status": "PAID"
       }
     },
     {
@@ -276,13 +285,12 @@
       "flightNumber": "UA1363",
       "nonstop": true,
       "duration": "4h 32m",
-      "aircraft": "Boeing 777-200",
       "operator": "United Airlines",
       "display": {
         "detail": {
-          "zh-CN": "United Economy · 机上提供餐点选购",
-          "zh-TW": "United Economy · 機上提供餐點選購",
-          "en": "United Economy · Buy-on-board menu"
+          "zh-CN": "United 已通知座位调整，请以最新登机牌核对同行座位。",
+          "zh-TW": "United 已通知座位調整，請以最新登機證核對同行座位。",
+          "en": "United reported a seating change. Check the group’s seats on the latest boarding passes."
         },
         "label": {
           "zh-CN": "去程",
@@ -290,7 +298,17 @@
           "en": "Outbound"
         }
       },
-      "detail": "United Economy · Buy-on-board menu"
+      "detail": "United reported a seating change. Check the group’s seats on the latest boarding passes.",
+      "checkedIn": true,
+      "reviewedSchedule": {
+        "date": "2026-12-24",
+        "depart": "12:55",
+        "arrive": "15:27",
+        "from": "ORD",
+        "to": "LAX",
+        "flightNumber": "UA1363",
+        "status": "PAID"
+      }
     },
     {
       "id": "car-california",
@@ -302,7 +320,7 @@
       "dropoff": "Thousand Oaks",
       "pickupDate": "2026-12-24",
       "dropoffDate": "2027-01-04",
-      "detail": "A friend plans to handle both LAX transfers. Pick up and return the car in Thousand Oaks. For pickup, take the N Wilbur Rd entrance to level 3.",
+      "detail": "A friend plans to handle airport rides. Pickup is before landing and return is after departure. Confirm the handoff and authorized drivers. Original pickup is on level 3 via N Wilbur Rd. Fold row three and secure the three cases on their sides.",
       "provider": "Turo",
       "seats": 7,
       "pickupTime": "10:00",
@@ -317,9 +335,9 @@
           "en": "California drive"
         },
         "detail": {
-          "zh-CN": "朋友计划在 LAX 接送。车辆在 Thousand Oaks 交接，取车时从 N Wilbur Rd 入口上三楼。",
-          "zh-TW": "朋友計畫在 LAX 接送。車輛在 Thousand Oaks 交接，取車時從 N Wilbur Rd 入口上三樓。",
-          "en": "A friend plans to handle both LAX transfers. Pick up and return the car in Thousand Oaks. For pickup, take the N Wilbur Rd entrance to level 3."
+          "zh-CN": "朋友计划接送机。取车早于航班抵达，还车晚于返程起飞，提前确认交接人和驾驶授权。原取车点从 N Wilbur Rd 入口上三楼。第三排放平，三个箱子侧放并固定。",
+          "zh-TW": "朋友計畫接送機。取車早於班機抵達，還車晚於回程起飛，提前確認交接人與駕駛授權。原取車點從 N Wilbur Rd 入口上三樓。第三排放平，三個箱子側放並固定。",
+          "en": "A friend plans to handle airport rides. Pickup is before landing and return is after departure. Confirm the handoff and authorized drivers. Original pickup is on level 3 via N Wilbur Rd. Fold row three and secure the three cases on their sides."
         }
       },
       "year": 2021
@@ -440,14 +458,13 @@
       "from": "LAX",
       "to": "ORD",
       "date": "2027-01-04",
-      "depart": "08:15",
-      "arrive": "14:39",
+      "depart": "08:20",
+      "arrive": "14:44",
       "flightNumber": "UA1946",
       "nonstop": true,
       "duration": "4h 24m",
-      "aircraft": "Airbus A321",
       "operator": "United Airlines",
-      "connectionAfter": "2h 11m at ORD",
+      "connectionAfter": "2h 06m at ORD",
       "display": {
         "detail": {
           "zh-CN": "United Economy · 机上提供餐点选购",
@@ -460,7 +477,17 @@
           "en": "Return"
         }
       },
-      "detail": "United Economy · Buy-on-board menu"
+      "detail": "United Economy · Buy-on-board menu",
+      "checkedIn": false,
+      "reviewedSchedule": {
+        "date": "2027-01-04",
+        "depart": "08:20",
+        "arrive": "14:44",
+        "from": "LAX",
+        "to": "ORD",
+        "flightNumber": "UA1946",
+        "status": "PAID"
+      }
     },
     {
       "id": "flight-return-2",
@@ -475,7 +502,6 @@
       "flightNumber": "UA6060",
       "nonstop": true,
       "duration": "2h 06m",
-      "aircraft": "Bombardier CRJ200",
       "operator": "SkyWest DBA United Express",
       "display": {
         "detail": {
@@ -489,7 +515,17 @@
           "en": "Return"
         }
       },
-      "detail": "United Economy · No meal service"
+      "detail": "United Economy · No meal service",
+      "checkedIn": false,
+      "reviewedSchedule": {
+        "date": "2027-01-04",
+        "depart": "16:50",
+        "arrive": "19:56",
+        "from": "ORD",
+        "to": "LNS",
+        "flightNumber": "UA6060",
+        "status": "PAID"
+      }
     }
   ],
   "reservations": [],
@@ -510,11 +546,11 @@
       },
       "events": [
         {
-          "iso": "2026-12-24T07:30:00-05:00",
+          "iso": "2026-12-24T06:30:00-05:00",
           "time": {
-            "zh-CN": "约 07:30",
-            "zh-TW": "約 07:30",
-            "en": "~07:30"
+            "zh-CN": "建议 06:30",
+            "zh-TW": "建議 06:30",
+            "en": "~06:30"
           },
           "title": {
             "zh-CN": "前往 Lancaster 机场",
@@ -522,11 +558,31 @@
             "en": "Leave for LNS"
           },
           "detail": {
-            "zh-CN": "暂定出发时间。到达 LNS 后停车，记下停车位置。",
-            "zh-TW": "暫定出發時間。抵達 LNS 後停車，記下停車位置。",
-            "en": "Tentative departure. Park at LNS and note where you left the car."
+            "zh-CN": "预计有雨，先查 511PA。争取 07:45 到 LNS，停车无需登记，拍下车位再去托运。",
+            "zh-TW": "預計有雨，先查 511PA。爭取 07:45 到 LNS，停車無需登記，拍下車位再去託運。",
+            "en": "Rain is likely. Check 511PA and aim for LNS by 07:45. No parking registration needed. Photograph the space before bag drop."
           },
           "place": "Lancaster Airport, PA",
+          "flex": true
+        },
+        {
+          "iso": "2026-12-24T07:45:00-05:00",
+          "time": {
+            "zh-CN": "目标 07:45",
+            "zh-TW": "目標 07:45",
+            "en": "~07:45"
+          },
+          "title": {
+            "zh-CN": "LNS 托运与安检",
+            "zh-TW": "LNS 託運與安檢",
+            "en": "Bag drop and security at LNS"
+          },
+          "detail": {
+            "zh-CN": "已在线值机。机场建议有托运的 United 旅客至少提前 90 分钟到达。确认行李标签目的地及登机口交运小箱的领取地点。",
+            "zh-TW": "已線上報到。機場建議有託運的 United 旅客至少提前 90 分鐘抵達。確認行李標籤目的地及登機口交運小箱的領取地點。",
+            "en": "Checked in online. LNS recommends arriving at least 90 minutes early with checked bags. Check the tags and ask where to reclaim any gate-checked case."
+          },
+          "place": "",
           "flex": true
         },
         {
@@ -554,9 +610,9 @@
             "en": "UA1363 · ORD → LAX"
           },
           "detail": {
-            "zh-CN": "15:27 PT 抵达洛杉矶。",
-            "zh-TW": "15:27 PT 抵達洛杉磯。",
-            "en": "Land in Los Angeles at 15:27 PT."
+            "zh-CN": "核对调整后的家庭座位。预计 15:27 PT 抵达 LAX。",
+            "zh-TW": "核對調整後的家庭座位。預計 15:27 PT 抵達 LAX。",
+            "en": "Check the revised seat assignments. Scheduled arrival at LAX is 15:27 PT."
           },
           "place": "",
           "bookingId": "flight-outbound-2"
@@ -605,9 +661,9 @@
       "stayId": "hotel-thousand-oaks-1"
     },
     {
-      "date": "12/25–12/27",
+      "date": "12/25",
       "startDate": "2026-12-25",
-      "endDate": "2026-12-27",
+      "endDate": "2026-12-25",
       "title": {
         "zh-CN": "Thousand Oaks / Westlake Village",
         "zh-TW": "Thousand Oaks / Westlake Village",
@@ -632,9 +688,81 @@
             "en": "Visit friends"
           },
           "detail": {
-            "zh-CN": "这三天留给朋友和家人，外出时间按孩子的作息调整。",
-            "zh-TW": "這三天留給朋友和家人，外出時間按孩子的作息調整。",
-            "en": "Keep these three days flexible for family visits and breaks."
+            "zh-CN": "探友和休息时间灵活安排，出门前查看天气。",
+            "zh-TW": "探友和休息時間彈性安排，出門前查看天氣。",
+            "en": "Keep visits and breaks flexible. Check the weather before heading out."
+          },
+          "place": "Thousand Oaks, CA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-1"
+    },
+    {
+      "date": "12/26",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "title": {
+        "zh-CN": "Thousand Oaks / Westlake Village",
+        "zh-TW": "Thousand Oaks / Westlake Village",
+        "en": "Thousand Oaks / Westlake Village"
+      },
+      "sub": {
+        "zh-CN": "圣诞假期，连住 Courtyard。",
+        "zh-TW": "聖誕假期，續住 Courtyard。",
+        "en": "Christmas with friends. Stay at Courtyard."
+      },
+      "events": [
+        {
+          "iso": "2026-12-26T10:00:00-08:00",
+          "time": {
+            "zh-CN": "灵活",
+            "zh-TW": "彈性",
+            "en": "Flexible"
+          },
+          "title": {
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
+          },
+          "detail": {
+            "zh-CN": "探友和休息时间灵活安排，出门前查看天气。",
+            "zh-TW": "探友和休息時間彈性安排，出門前查看天氣。",
+            "en": "Keep visits and breaks flexible. Check the weather before heading out."
+          },
+          "place": "Thousand Oaks, CA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-1"
+    },
+    {
+      "date": "12/27",
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "title": {
+        "zh-CN": "Thousand Oaks / Westlake Village",
+        "zh-TW": "Thousand Oaks / Westlake Village",
+        "en": "Thousand Oaks / Westlake Village"
+      },
+      "sub": {
+        "zh-CN": "圣诞假期，连住 Courtyard。",
+        "zh-TW": "聖誕假期，續住 Courtyard。",
+        "en": "Christmas with friends. Stay at Courtyard."
+      },
+      "events": [
+        {
+          "iso": "2026-12-27T18:00:00-08:00",
+          "time": "18:00",
+          "title": {
+            "zh-CN": "准备明天北上",
+            "zh-TW": "準備明天北上",
+            "en": "Prepare for the drive north"
+          },
+          "detail": {
+            "zh-CN": "检查电量和雨具，收好行李，确认两间客房。",
+            "zh-TW": "檢查電量和雨具，收好行李，確認兩間客房。",
+            "en": "Check charge and rain gear, pack up and confirm both rooms."
           },
           "place": "Thousand Oaks, CA",
           "flex": true
@@ -670,9 +798,9 @@
             "en": "Check out and drive to Cupertino"
           },
           "detail": {
-            "zh-CN": "中午 12:00 前退房，出发前确认电量和沿途休息点。",
-            "zh-TW": "中午 12:00 前退房，出發前確認電量和沿途休息點。",
-            "en": "Check out by noon. Check the battery and choose breaks along the drive."
+            "zh-CN": "中午前退房。北上沿 US-101，可在 Arroyo Grande → King City 休息。出发前查路况，按车机预计到站电量选站。",
+            "zh-TW": "中午前退房。北上沿 US-101，可在 Arroyo Grande → King City 休息。出發前查路況，依車機預計到站電量選站。",
+            "en": "Check out by noon. Northbound on US-101, consider breaks at Arroyo Grande → King City. Check road conditions and use the car’s arrival estimate to choose stops."
           },
           "place": "10165 North De Anza Boulevard, Cupertino, CA 95014, USA",
           "flex": true
@@ -762,9 +890,9 @@
             "en": "Check out and drive to Thousand Oaks"
           },
           "detail": {
-            "zh-CN": "中午 12:00 前退房，出发前确认电量和沿途休息点。",
-            "zh-TW": "中午 12:00 前退房，出發前確認電量和沿途休息點。",
-            "en": "Check out by noon. Check the battery and choose breaks along the drive."
+            "zh-CN": "中午前退房。南下沿 US-101，可在 King City → Arroyo Grande 休息。出发前查路况，按车机预计到站电量选站。",
+            "zh-TW": "中午前退房。南下沿 US-101，可在 King City → Arroyo Grande 休息。出發前查路況，依車機預計到站電量選站。",
+            "en": "Check out by noon. Southbound on US-101, consider breaks at King City → Arroyo Grande. Check road conditions and use the car’s arrival estimate to choose stops."
           },
           "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
           "flex": true
@@ -789,9 +917,9 @@
       "stayId": "hotel-thousand-oaks-2"
     },
     {
-      "date": "12/31–01/02",
+      "date": "12/31",
       "startDate": "2026-12-31",
-      "endDate": "2027-01-02",
+      "endDate": "2026-12-31",
       "title": {
         "zh-CN": "Thousand Oaks / Westlake Village",
         "zh-TW": "Thousand Oaks / Westlake Village",
@@ -816,9 +944,85 @@
             "en": "Visit friends"
           },
           "detail": {
-            "zh-CN": "白天和朋友碰面，晚上可以回套房做饭。",
-            "zh-TW": "白天和朋友碰面，晚上可以回套房做飯。",
-            "en": "Spend time with friends and use the suite kitchen for dinner if convenient."
+            "zh-CN": "探友和休息时间灵活安排，出门前查看天气。",
+            "zh-TW": "探友和休息時間彈性安排，出門前查看天氣。",
+            "en": "Keep visits and breaks flexible. Check the weather before heading out."
+          },
+          "place": "Thousand Oaks, CA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-2"
+    },
+    {
+      "date": "01/01",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "title": {
+        "zh-CN": "Thousand Oaks / Westlake Village",
+        "zh-TW": "Thousand Oaks / Westlake Village",
+        "en": "Thousand Oaks / Westlake Village"
+      },
+      "sub": {
+        "zh-CN": "跨年和家庭活动，连住 TownePlace Suites。",
+        "zh-TW": "跨年和家庭活動，續住 TownePlace Suites。",
+        "en": "New Year with friends. Stay at TownePlace Suites."
+      },
+      "events": [
+        {
+          "iso": "2027-01-01T10:00:00-08:00",
+          "time": {
+            "zh-CN": "灵活",
+            "zh-TW": "彈性",
+            "en": "Flexible"
+          },
+          "title": {
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
+          },
+          "detail": {
+            "zh-CN": "探友和休息时间灵活安排，出门前查看天气。",
+            "zh-TW": "探友和休息時間彈性安排，出門前查看天氣。",
+            "en": "Keep visits and breaks flexible. Check the weather before heading out."
+          },
+          "place": "Thousand Oaks, CA",
+          "flex": true
+        }
+      ],
+      "stayId": "hotel-thousand-oaks-2"
+    },
+    {
+      "date": "01/02",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "title": {
+        "zh-CN": "Thousand Oaks / Westlake Village",
+        "zh-TW": "Thousand Oaks / Westlake Village",
+        "en": "Thousand Oaks / Westlake Village"
+      },
+      "sub": {
+        "zh-CN": "跨年和家庭活动，连住 TownePlace Suites。",
+        "zh-TW": "跨年和家庭活動，續住 TownePlace Suites。",
+        "en": "New Year with friends. Stay at TownePlace Suites."
+      },
+      "events": [
+        {
+          "iso": "2027-01-02T10:00:00-08:00",
+          "time": {
+            "zh-CN": "灵活",
+            "zh-TW": "彈性",
+            "en": "Flexible"
+          },
+          "title": {
+            "zh-CN": "探访朋友",
+            "zh-TW": "探訪朋友",
+            "en": "Visit friends"
+          },
+          "detail": {
+            "zh-CN": "探友和休息时间灵活安排，出门前查看天气。",
+            "zh-TW": "探友和休息時間彈性安排，出門前查看天氣。",
+            "en": "Keep visits and breaks flexible. Check the weather before heading out."
           },
           "place": "Thousand Oaks, CA",
           "flex": true
@@ -842,6 +1046,21 @@
       },
       "events": [
         {
+          "iso": "2027-01-03T08:20:00-08:00",
+          "time": "08:20",
+          "title": {
+            "zh-CN": "查看返程值机",
+            "zh-TW": "查看回程報到",
+            "en": "Check return check-in availability"
+          },
+          "detail": {
+            "zh-CN": "在 United App 确认四人的乘机信息、座位和返程托运。",
+            "zh-TW": "在 United App 確認四人的搭機資訊、座位及回程託運。",
+            "en": "Review all four travelers, seats and return bags in the United app."
+          },
+          "place": ""
+        },
+        {
           "iso": "2027-01-03T18:00:00-08:00",
           "time": {
             "zh-CN": "傍晚",
@@ -854,9 +1073,9 @@
             "en": "Confirm the morning ride"
           },
           "detail": {
-            "zh-CN": "UA1946 明早 08:15 从 LAX 起飞。和朋友确认出发时间，提前整理儿童用品。",
-            "zh-TW": "UA1946 明早 08:15 從 LAX 起飛。和朋友確認出發時間，提前整理兒童用品。",
-            "en": "UA1946 leaves LAX at 08:15 tomorrow. Confirm the ride and pack the children’s essentials."
+            "zh-CN": "UA1946 明早 08:20 从 LAX 起飞。和朋友确认出发时间，提前整理儿童用品。",
+            "zh-TW": "UA1946 明早 08:20 從 LAX 起飛。和朋友確認出發時間，提前整理兒童用品。",
+            "en": "UA1946 leaves LAX at 08:20 tomorrow. Confirm the ride and pack the children’s essentials."
           },
           "place": "1712 Newbury Road, Thousand Oaks, CA 91320, USA",
           "flex": true
@@ -900,17 +1119,17 @@
           "flex": true
         },
         {
-          "iso": "2027-01-04T08:15:00-08:00",
-          "time": "08:15",
+          "iso": "2027-01-04T08:20:00-08:00",
+          "time": "08:20",
           "title": {
             "zh-CN": "UA1946 · LAX → ORD",
             "zh-TW": "UA1946 · LAX → ORD",
             "en": "UA1946 · LAX → ORD"
           },
           "detail": {
-            "zh-CN": "14:39 CT 抵达芝加哥，转机 2 小时 11 分。",
-            "zh-TW": "14:39 CT 抵達芝加哥，轉機 2 小時 11 分。",
-            "en": "Arrive in Chicago at 14:39 CT with 2 h 11 min to connect."
+            "zh-CN": "14:44 CT 抵达芝加哥，转机 2 小时 06 分。",
+            "zh-TW": "14:44 CT 抵達芝加哥，轉機 2 小時 06 分。",
+            "en": "Arrive in Chicago at 14:44 CT with 2 h 06 min to connect."
           },
           "place": "",
           "bookingId": "flight-return-1"
@@ -964,6 +1183,54 @@
       }
     },
     {
+      "id": "bags",
+      "title": {
+        "zh-CN": "两件大箱称重并量三边，单件按 23 kg、三边合计 157 cm 核对",
+        "zh-TW": "兩件大箱秤重並量三邊，單件按 23 kg、三邊合計 157 cm 核對",
+        "en": "Check each large case against 23 kg and 157 cm total dimensions"
+      }
+    },
+    {
+      "id": "cabin",
+      "title": {
+        "zh-CN": "Novaire 小箱宽 15 英寸，超过 UA 的 14 英寸，备好托运方案",
+        "zh-TW": "Novaire 小箱寬 15 英吋，超過 UA 的 14 英吋，備好託運方案",
+        "en": "The 15-inch Novaire exceeds UA’s 14-inch width limit. Plan for possible bag check"
+      }
+    },
+    {
+      "id": "backpack",
+      "title": {
+        "zh-CN": "证件、常用药、孩子的替换衣物和充电宝放随身背包",
+        "zh-TW": "證件、常用藥、孩子的替換衣物及行動電源放隨身背包",
+        "en": "Keep documents, medicines, a change of clothes for the kids and power banks in the personal bag"
+      }
+    },
+    {
+      "id": "lns",
+      "title": {
+        "zh-CN": "查 UA 航班动态与 511PA 路况，停车后拍照",
+        "zh-TW": "查 UA 航班動態與 511PA 路況，停車後拍照",
+        "en": "Check United and 511PA. Photograph the parking spot"
+      }
+    },
+    {
+      "id": "tags",
+      "title": {
+        "zh-CN": "核对行李标签和追踪器，确认在 ORD 还是 LAX 领取",
+        "zh-TW": "核對行李標籤和追蹤器，確認在 ORD 或 LAX 領取",
+        "en": "Check tags and trackers. Confirm ORD or LAX pickup for each bag"
+      }
+    },
+    {
+      "id": "pickup",
+      "title": {
+        "zh-CN": "约好 LAX 接机地点，落地后再联系",
+        "zh-TW": "約好 LAX 接機地點，落地後再聯絡",
+        "en": "Agree on a meeting point at LAX and call after landing"
+      }
+    },
+    {
       "id": "driver",
       "title": {
         "zh-CN": "与朋友确认 Turo 取还车分工和驾驶人授权",
@@ -980,19 +1247,19 @@
       }
     },
     {
-      "id": "pickup",
-      "title": {
-        "zh-CN": "约好 LAX 接机地点，落地后再联系",
-        "zh-TW": "約好 LAX 接機地點，落地後再聯絡",
-        "en": "Agree on a meeting point at LAX and call after landing"
-      }
-    },
-    {
       "id": "road",
       "title": {
         "zh-CN": "长途自驾前查看电量、充电站和休息点",
         "zh-TW": "長途自駕前查看電量、充電站和休息點",
         "en": "Check the battery, charging stops and breaks before each long drive"
+      }
+    },
+    {
+      "id": "returncheck",
+      "title": {
+        "zh-CN": "1 月 3 日查看返程值机，核对 UA1946 的 08:20 起飞时间",
+        "zh-TW": "1 月 3 日查看回程報到，核對 UA1946 的 08:20 起飛時間",
+        "en": "Jan 3 • Check in for the return and verify the 08:20 departure of UA1946"
       }
     },
     {

@@ -1,5 +1,5 @@
 // US-101 family stops, ordered from Thousand Oaks toward Cupertino.
-// Tesla Find Us IDs, stall counts and maximum site power checked 2026-12-16.
+// Tesla Find Us IDs, stall counts and maximum site power checked 2026-12-23.
 // Coordinates identify the charging bays, not the shopping center's street entrance.
 // These suggestions are independent of the booked itinerary and the routing request.
 (()=>{

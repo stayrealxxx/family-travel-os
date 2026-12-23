@@ -26,6 +26,16 @@
         !Array.isArray(data.bookings) || !Array.isArray(data.itinerary) || !data.itinerary.length ||
         data.itinerary.some(day=>!Array.isArray(day.events)||day.events.some(e=>!Number.isFinite(Date.parse(e.iso)))) ||
         new Set(data.bookings.map(b=>b.id)).size!==data.bookings.length) throw Error('Invalid itinerary');
+    // The mailbox parser can mistake a receipt date for the flight date.
+    // Restore a verified leg only when its imported schedule is incomplete.
+    for (const b of data.bookings) {
+      const r=b.reviewedSchedule;
+      if (b.type!=='flight'||!r||!['BOOKED','PAID'].includes(b.status)) continue;
+      if (b.flightNumber!==r.flightNumber || b.from!==r.from || b.to!==r.to) continue;
+      if (![b.depart,b.arrive].every(v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) || !/^\d{4}-\d{2}-\d{2}$/.test(b.date)) {
+        for(const k of ['date','depart','arrive','status']) b[k]=r[k];
+      }
+    }
     return data;
   }
 
@@ -40,8 +50,8 @@
     outbound:['去程','去程','Outbound'],inbound:['返程','回程','Return'],via:['经','經','via'],connection:['转机','轉機','Connection'],
     flight:['航班','航班','Flights'],hotel:['住宿','住宿','Stays'],car:['用车','用車','Car'],all:['全部','全部','All'],
     bookingsTitle:['出行预订','旅行預訂','Reservations'],localTime:['时间均为当地时间','時間均為當地時間','All times are local'],
-    status:['项已确认','項已確認','confirmed'],pending:['待确认','待確認','To confirm'],confirmed:['已预订','已預訂','Booked'],ticketed:['已出票','已出票','Ticketed'],
-    filters:['按类别查看预订','按類別檢視預訂','Filter bookings'],flightMore:['机型与机上服务','機型與機上服務','Aircraft & service'],
+    status:['项已确认','項已確認','confirmed'],pending:['待确认','待確認','To confirm'],confirmed:['已预订','已預訂','Booked'],checkedIn:['已值机','已報到','Checked in'],ticketed:['已出票','已出票','Ticketed'],
+    filters:['按类别查看预订','按類別檢視預訂','Filter bookings'],flightMore:['承运方与乘机提醒','承運方與搭機提醒','Operator & travel notes'],
     nights:['晚','晚','nights'],checkin:['入住','入住','Check-in'],checkout:['退房','退房','Check-out'],drive:['导航','導航','Directions'],
     pickup:['取车','取車','Pick up'],dropoff:['还车','還車','Return'],seats:['座','座','seats'],parking:['酒店内停车','飯店內停車','On-site parking'],
     transfer:['机场接送','機場接送','Airport rides'],handoff:['取还车地点','取還車地點','Rental location'],

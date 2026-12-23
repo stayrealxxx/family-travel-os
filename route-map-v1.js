@@ -26,7 +26,7 @@ const words={
   show:['在地图上查看','在地圖上檢視','Show on map'],
   'lax-to':['接机','接機','Pickup'],'to-lax':['送机','送機','Drop-off'],
   'to-sj':['北上','北上','Northbound'],'sj-to':['南下','南下','Southbound'],
-  'home-lns':['机场停车','機場停車','Airport parking'],'lns-home':['取车回家','取車回家','Drive home']
+  'home-lns':['LNS 停车免登记','LNS 停車免登記','No parking registration'],'lns-home':['取车回家','取車回家','Drive home']
 };
 const t=key=>words[key][{'zh-CN':0,'zh-TW':1,en:2}[lang()]??0];
 const date=s=>s?.slice(5,10).replace('-','/')||'';

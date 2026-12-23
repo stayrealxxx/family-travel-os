@@ -1,11 +1,11 @@
-importScripts('./plan-data-v1.js?v=43');
+importScripts('./plan-data-v1.js?v=51');
 const PREFIX='family-travel-os-';
-const CACHE=PREFIX+'v50';
-const DATA='./trip-data.json?v=43';
-const ASSETS=['./index.html','./styles-v1.css?v=50','./palette-v1.css?v=43',
-  './manifest.webmanifest','./christmas-icon.svg','./plan-data-v1.js?v=43',
-  './app-core-v3.js?v=43','./weather-v4.js?v=43','./road-paths-v1.js?v=46',
-  './charge-stops-v1.js?v=50','./route-map-v1.js?v=50'];
+const CACHE=PREFIX+'v51';
+const DATA='./trip-data.json?v=51';
+const ASSETS=['./index.html','./styles-v1.css?v=51','./palette-v1.css?v=51',
+  './manifest.webmanifest','./christmas-icon.svg','./plan-data-v1.js?v=51',
+  './app-core-v3.js?v=51','./weather-v4.js?v=51','./road-paths-v1.js?v=51',
+  './charge-stops-v1.js?v=51','./route-map-v1.js?v=51'];
 const known=new Map(ASSETS.map(path=>[new URL(path,self.location).pathname,path]));
 async function publicPlan(response){
   if(!response.ok)throw Error('Trip unavailable');

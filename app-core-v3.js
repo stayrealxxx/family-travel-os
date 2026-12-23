@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const VERSION='5.5.0';
+const VERSION='5.6.0';
 const {read,labels}=window.TravelPlan;
 const $=id=>document.getElementById(id);
 const $$=selector=>[...document.querySelectorAll(selector)];
@@ -101,6 +101,7 @@ function countdown(){
   $('journeyProgress').style.strokeDashoffset=100-pct;
   $('journeyBar').hidden=before||over;
   $('progressFill').style.width=pct+'%';
+  tripBrief();
   const n=future(now);
   $('nextEvent').hidden=!n;
   if(n){
@@ -119,6 +120,26 @@ function groups(){
   }
   return [...byDate.values()];
 }
+function tripBrief(){
+  const language=state.lang;
+  const pick=(cn,tw,en)=>language==='en'?en:language==='zh-TW'?tw:cn;
+  const now=Date.now(), el=$('tripBrief');
+  const phase=now<Date.parse(state.data.trip.start)?0:now<Date.parse('2026-12-24T15:27:00-08:00')?1:now<Date.parse('2027-01-03T00:00:00-08:00')?2:3;
+  el.hidden=now>=Date.parse(state.data.trip.end);
+  const key=phase+language;
+  if(el.hidden||el.dataset.phase===key)return;
+  el.dataset.phase=key;
+  const [head,body]=[
+    [pick('12/24 · 去程已值机','12/24 · 去程已報到','Dec 24 · Checked in'),
+     pick('建议 06:30 ET 出门，目标 07:45 到 LNS。12/23 预报显示早晨有雨，机场附近可能有雷暴。停车无需登记。','建議 06:30 ET 出門，目標 07:45 到 LNS。12/23 預報顯示早晨有雨，機場附近可能有雷暴。停車無需登記。','Leave around 06:30 ET and aim for LNS by 07:45. The Dec 23 forecast calls for morning rain and possible thunderstorms near the airport. No parking registration needed.')],
+    ['ORD · 11:10 – 12:55 CT',pick('转机 1 小时 45 分。查看 UA1363 登机口和最新座位，按行李标签领取小箱。','轉機 1 小時 45 分。查看 UA1363 登機口和最新座位，依行李標籤領取小箱。','Allow 1 h 45 min at ORD. Check the UA1363 gate, seat changes and any gate-check tags.')],
+    [pick('加州自驾 · US-101','加州自駕 · US-101','California · US-101'),pick('12/28 北上，12/30 南下。先查沿途路况，再根据车机电量预估选择充电站。','12/28 北上，12/30 南下。先查沿途路況，再依車機電量預估選擇充電站。','North on Dec 28, south on Dec 30. Check traffic and predicted charge before choosing a stop.')],
+    [pick('1/4 · 返程','1/4 · 回程','Jan 4 · Return'),'UA1946 · LAX 08:20 PT → ORD 14:44 CT · UA6060 · ORD 16:50 CT → LNS 19:56 ET']
+  ][phase];
+  const links=[['United','https://www.united.com/en/us/flightstatus'],['511PA','https://www.511pa.com/'],['Caltrans','https://quickmap.dot.ca.gov/'],[pick('超充地图','超充地圖','Charging map'),'?view=charging#journey']];
+  const shown=[[0,1],[0],[3,2],[0,2,1]][phase];
+  el.innerHTML='<div><b>'+esc(head)+'</b><p>'+esc(body)+'</p></div><div class="brief-links">'+shown.map(i=>'<a class="action" '+(i===3?'':'target="_blank" rel="noreferrer" ')+'href="'+links[i][1]+'">'+links[i][0]+'</a>').join('')+'</div>';
+}
 function overview(){
   const flights=groups(),stays=state.data.bookings.filter(b=>cat(b)==='hotel');
   const items=[...flights.map(group=>({type:'plane',ref:group[0],info:group[0].depart+' '+zone(group[0].from),
@@ -128,7 +149,7 @@ function overview(){
 }
 function badge(b){
   const ok=booked(b);
-  return `<span class="badge ${ok?'ok':'pending'}">${ok?icon('done'):''}${ok?(b.type==='flight'&&b.status==='PAID'?t().ticketed:t().confirmed):t().pending}</span>`;
+  return `<span class="badge ${ok?'ok':'pending'}">${ok?icon('done'):''}${ok?(b.type==='flight'&&b.checkedIn?t().checkedIn:b.type==='flight'&&b.status==='PAID'?t().ticketed:t().confirmed):t().pending}</span>`;
 }
 function flightsCard(group){
   const first=group[0],w=t(),status=group.find(x=>!booked(x))||first;
@@ -259,7 +280,7 @@ async function refreshData(user=false){
   if(user)set('refreshStatus',t().loading);
   const controller=new AbortController(),stop=setTimeout(()=>controller.abort(),10000);
   try{
-    const r=await fetch('./trip-data.json?v=43',{cache:'no-store',signal:controller.signal});
+    const r=await fetch('./trip-data.json?v=51',{cache:'no-store',signal:controller.signal});
     if(!r.ok)throw Error('load failed');
     const data=read(await r.json()),first=!state.data;
     if(first||JSON.stringify(data)!==JSON.stringify(state.data)){
@@ -275,7 +296,7 @@ async function refreshData(user=false){
     recordError(error);
     if(!state.data){
       $('loadState').innerHTML=`${t().failed} <button class="action" id="retry" type="button">${t().retry}</button>`;
-      $('retry').onclick=()=>refreshData(true);
+      $('retry').onclick=()=>{refreshData(true);window.TravelWeather?.refresh()};
     }
     if(user)set('refreshStatus',t().failed);
   }finally{clearTimeout(stop);refresh.disabled=false;state.loading=false}
@@ -329,7 +350,7 @@ function wire(){
     state.persistent=save('travel.check.'+state.data.trip.id,JSON.stringify([...state.checked]));
     checklistStats();
   };
-  $('refreshDataButton').onclick=()=>refreshData(true);
+  $('refreshDataButton').onclick=()=>{refreshData(true);window.TravelWeather?.refresh()};
   addEventListener('scroll',spy,{passive:true});
   addEventListener('online',()=>{network();refreshData()});
   addEventListener('offline',network);
