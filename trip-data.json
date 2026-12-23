@@ -218,13 +218,13 @@
   },
   "sync": {
     "source": "Gmail → Google Apps Script → GitHub",
-    "lastChecked": "2026-12-23 10:05 EST",
+    "lastChecked": "2026-12-23 17:50 EST",
     "mode": "auto",
     "privacy": "public-safe-fields-only",
-    "lastResult": "1 change · 0 review",
+    "lastResult": "0 changes · 1 review",
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
-    "lastWriteAt": "2026-12-23 10:05 EST",
+    "lastWriteAt": "2026-12-23 17:50 EST",
     "lastManualReviewDate": "2026-12-15"
   },
   "bookings": [
