@@ -218,13 +218,13 @@
   },
   "sync": {
     "source": "Gmail → Google Apps Script → GitHub",
-    "lastChecked": "2026-12-23 17:50 EST",
+    "lastChecked": "2026-12-24 15:50 EST",
     "mode": "auto",
     "privacy": "public-safe-fields-only",
-    "lastResult": "0 changes · 1 review",
+    "lastResult": "1 change · 0 review",
     "engine": "gmail-sync/1.2.0",
     "pollIntervalMinutes": 15,
-    "lastWriteAt": "2026-12-23 17:50 EST",
+    "lastWriteAt": "2026-12-24 15:50 EST",
     "lastManualReviewDate": "2026-12-23"
   },
   "bookings": [
@@ -276,12 +276,12 @@
       "id": "flight-outbound-2",
       "type": "flight",
       "label": "Outbound segment 2",
-      "status": "PAID",
+      "status": "BOOKED",
       "from": "ORD",
       "to": "LAX",
       "date": "2026-12-24",
-      "depart": "12:55",
-      "arrive": "15:27",
+      "depart": "待确认",
+      "arrive": "待确认",
       "flightNumber": "UA1363",
       "nonstop": true,
       "duration": "4h 32m",
@@ -298,7 +298,7 @@
           "en": "Outbound"
         }
       },
-      "detail": "United reported a seating change. Check the group’s seats on the latest boarding passes.",
+      "detail": "United Airlines · Gmail auto-sync",
       "checkedIn": true,
       "reviewedSchedule": {
         "date": "2026-12-24",
@@ -308,6 +308,11 @@
         "to": "LAX",
         "flightNumber": "UA1363",
         "status": "PAID"
+      },
+      "source": {
+        "provider": "United Airlines",
+        "key": "7d61da6e765624310b6d45eccb469949ca49b7cd6ed2033d1e26e1a2c006ce94",
+        "syncedAt": "2026-12-24T20:50:48.351Z"
       }
     },
     {
